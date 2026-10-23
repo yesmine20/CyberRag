@@ -1,0 +1,14 @@
+sentence-transformers
+faiss-cpu
+numpy
+pandas
+pydantic
+python-dotenv
+streamlit
+pytest
+requests
+beautifulsoup4
+pypdf
+requests
+beautifulsoup4
+pypdf
