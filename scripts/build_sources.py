@@ -2,6 +2,8 @@ import json
 import re
 from pathlib import Path
 
+from src.text_processing import normalize_text
+
 ROOT = Path(__file__).resolve().parent.parent
 CURATED = ROOT / "data" / "curated"
 OUT = ROOT / "data" / "knowledge_base" / "sources.jsonl"
@@ -21,7 +23,7 @@ def parse(path: Path):
             sections.append(current)
         elif current is not None:
             current[1].append(line)
-    return meta, [(h, "\n".join(b).strip()) for h, b in sections]
+    return meta, [(h, normalize_text("\n".join(b))) for h, b in sections]
 
 
 def main():
