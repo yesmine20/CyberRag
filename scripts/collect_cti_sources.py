@@ -8,6 +8,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -116,7 +117,10 @@ def collect_nvd(session, cve_ids):
 
 def extract_advisory_page(session, url, fallback_summary):
     """Extract readable advisory blocks from the linked CISA page."""
-    response = requests.get(url, timeout=45)
+    response = session.get(
+        url, headers={"User-Agent": requests.utils.default_user_agent()},
+        timeout=(10, 30),
+    )
     response.raise_for_status()
     soup = BeautifulSoup(response.content, "html.parser")
     for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form"]):
@@ -158,6 +162,160 @@ def extract_advisory_page(session, url, fallback_summary):
         print(f"Contenu de page CISA trop court ({url}); contenu RSS structuré utilisé")
         return fallback_summary
     return extracted
+
+
+def csaf_url_for_advisory(url):
+    """Return the official CISA CSAF JSON URL for an ICS advisory page."""
+    slug = Path(urlparse(url).path).name.lower()
+    match = re.fullmatch(r"ics(?:a|ma)-(\d{2})-\d{3}-\d{2}", slug)
+    if not match:
+        return None
+    year = 2000 + int(match.group(1))
+    return (
+        "https://raw.githubusercontent.com/cisagov/CSAF/develop/"
+        f"csaf_files/OT/white/{year}/{slug}.json"
+    )
+
+
+def index_csaf_products(product_tree):
+    """Map CSAF product IDs to readable names, preserving vendor/version."""
+    products = {}
+
+    def visit(branches, parents=()):
+        for branch in branches or []:
+            label = branch.get("name", "").strip()
+            path = (*parents, label) if label else parents
+            product = branch.get("product")
+            if isinstance(product, dict) and product.get("product_id"):
+                product_id = product["product_id"]
+                products[product_id] = product.get("name") or " > ".join(path)
+            visit(branch.get("branches", []), path)
+
+    visit(product_tree.get("branches", []))
+    return products
+
+
+def format_csaf_advisory(data):
+    """Render CSAF as one advisory summary plus one record per CVE."""
+    document = data.get("document", {})
+    vulnerabilities = data.get("vulnerabilities", [])
+    if not isinstance(vulnerabilities, list) or not vulnerabilities:
+        return None
+
+    product_tree = data.get("product_tree") or {}
+    product_names = index_csaf_products(product_tree)
+
+    def names_for(product_ids):
+        return [product_names.get(product_id, product_id) for product_id in product_ids or []]
+
+    common_sections = []
+    top_notes = document.get("notes", [])
+    summaries = [
+        note.get("text", "").strip()
+        for note in top_notes
+        if note.get("category") == "summary" and note.get("text", "").strip()
+    ]
+    if summaries:
+        common_sections.append("Advisory summary:\n" + "\n\n".join(dict.fromkeys(summaries)))
+
+    recommendations = [
+        note.get("text", "").strip()
+        for note in top_notes
+        if note.get("title", "").casefold() == "recommended practices"
+        and note.get("text", "").strip()
+    ]
+    if recommendations:
+        common_sections.append(
+            "CISA recommended practices:\n- "
+            + "\n- ".join(dict.fromkeys(recommendations))
+        )
+
+    vulnerability_records = []
+    for vulnerability in vulnerabilities:
+        cve = vulnerability.get("cve", "CVE non précisée")
+        block = [f"CVE: {cve}"]
+        cwe = vulnerability.get("cwe", {})
+        if cwe.get("id") or cwe.get("name"):
+            block.append(f"CWE: {cwe.get('id', '')} {cwe.get('name', '')}".strip())
+
+        for note in vulnerability.get("notes", []):
+            if note.get("category") in {"summary", "description", "details"}:
+                title = note.get("title", "Vulnerability details").strip()
+                text = note.get("text", "").strip()
+                if text and title.casefold() != "ssvc":
+                    block.append(f"{title}: {text}")
+
+        statuses = vulnerability.get("product_status", {})
+        affected = names_for(statuses.get("known_affected", []))
+        if affected:
+            block.append("Known affected products/versions:\n- " + "\n- ".join(affected))
+
+        other_statuses = {
+            status: names_for(product_ids)
+            for status, product_ids in statuses.items()
+            if status != "known_affected" and product_ids
+        }
+        for status, products in other_statuses.items():
+            block.append(f"Products with status '{status}':\n- " + "\n- ".join(products))
+
+        scores = []
+        for score in vulnerability.get("scores", []):
+            for key in ("cvss_v4", "cvss_v3", "cvss_v2"):
+                cvss = score.get(key, {})
+                if cvss:
+                    scores.append(
+                        f"CVSS {cvss.get('version', key.removeprefix('cvss_'))}: "
+                        f"{cvss.get('baseScore', 'score inconnu')} "
+                        f"({cvss.get('baseSeverity', 'sévérité inconnue')})"
+                    )
+        if scores:
+            block.append("Scores: " + "; ".join(dict.fromkeys(scores)))
+
+        remediations = []
+        for remediation in vulnerability.get("remediations", []):
+            details = remediation.get("details", "").strip()
+            if not details:
+                continue
+            category = remediation.get("category", "remediation")
+            applicable = names_for(remediation.get("product_ids", []))
+            applies_to = ", ".join(applicable) if applicable else "produits non précisés"
+            remediations.append(f"- {category}; s'applique à {applies_to}: {details}")
+        if remediations:
+            block.append("Remediations:\n" + "\n".join(remediations))
+
+        vulnerability_records.append({
+            "cve_id": cve,
+            "text": "\n".join(block).strip(),
+        })
+
+    return {
+        "summary": "\n\n".join(common_sections).strip(),
+        "vulnerabilities": vulnerability_records,
+    }
+
+
+def extract_csaf_advisory(session, advisory_url):
+    """Fetch and format CISA's machine-readable CSAF JSON, when available."""
+    csaf_url = csaf_url_for_advisory(advisory_url)
+    if not csaf_url:
+        return None
+
+    response = session.get(csaf_url, timeout=(10, 30))
+    if response.status_code == 404:
+        return None
+    response.raise_for_status()
+    data = response.json()
+    formatted = format_csaf_advisory(data)
+    if not formatted:
+        return None
+
+    csaf_dir = RAW / "csaf"
+    csaf_dir.mkdir(parents=True, exist_ok=True)
+    slug = Path(urlparse(advisory_url).path).name.lower()
+    (csaf_dir / f"{slug}.json").write_text(
+        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return formatted
 
 
 def format_advisory_markup(markup):
@@ -211,7 +369,11 @@ def format_advisory_markup(markup):
 def collect_advisories(session):
     # CISA's feed contains rich/flattened item descriptions and may return 403
     # for custom User-Agent values, so use the standard Requests headers here.
-    response = requests.get(CISA_FEED_URL, timeout=45)
+    response = session.get(
+        CISA_FEED_URL,
+        headers={"User-Agent": requests.utils.default_user_agent()},
+        timeout=(10, 30),
+    )
     response.raise_for_status()
     (RAW / "cisa_advisories.xml").write_bytes(response.content)
     root = ET.fromstring(response.content)
@@ -227,9 +389,30 @@ def collect_advisories(session):
         if not title or not link:
             continue
         try:
+            csaf_content = extract_csaf_advisory(session, link)
+            if csaf_content:
+                print(f"CSAF structuré utilisé : {link}")
+                advisory_id = f"cisa_advisory_{guid}"
+                summary_text = csaf_content["summary"] or (
+                    "Advisory-level summary unavailable in CSAF. "
+                    "See the CVE-specific records for vulnerability details."
+                )
+                write_record(
+                    advisory_id, f"CISA Advisory - {title}", link,
+                    "cisa_advisory", published, summary_text,
+                )
+                for vulnerability in csaf_content["vulnerabilities"]:
+                    cve_id = vulnerability["cve_id"]
+                    write_record(
+                        f"{advisory_id}_{cve_id}",
+                        f"CISA Advisory - {title} - {cve_id}",
+                        link, "cisa_advisory", published, vulnerability["text"],
+                    )
+                saved += 1
+                continue
             advisory_body = extract_advisory_page(session, link, summary)
         except requests.RequestException as exc:
-            print(f"Avis CISA non récupéré ({link}) : {exc}; résumé RSS utilisé")
+            print(f"CSAF/page CISA non récupéré ({link}) : {exc}; résumé RSS utilisé")
             advisory_body = summary
         text = f"Title: {title}\nPublished: {published}\nURL: {link}\n\n{advisory_body}"
         write_record(
@@ -250,7 +433,8 @@ def main():
     )
     args = parser.parse_args()
     if args.advisories_only:
-        collect_advisories(requests.Session())
+        with requests.Session() as session:
+            collect_advisories(session)
         return
     with requests.Session() as session:
         session.headers.update(HEADERS)

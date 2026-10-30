@@ -59,7 +59,12 @@ def extract_record_metadata(meta, heading, text, path):
         published = re.search(r"(?m)^Published:\s*(.+)$", text)
         if published:
             record_meta["published_at"] = published.group(1).strip()
-        record_meta["data_category"] = "threat_advisory"
+        cve = re.search(r"(?m)^CVE:\s*(CVE-\d{4}-\d{4,})\b", text, re.I)
+        if cve:
+            record_meta["cve_id"] = cve.group(1).upper()
+            record_meta["data_category"] = "advisory_vulnerability"
+        else:
+            record_meta["data_category"] = "threat_advisory"
     elif source_type == "mitre_attack":
         technique = re.search(r"\bT\d{4}(?:\.\d{3})?\b", path.stem.upper())
         if technique:

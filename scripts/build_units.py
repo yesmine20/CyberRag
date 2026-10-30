@@ -70,7 +70,9 @@ def extract_units(document):
     if not text:
         return []
 
-    if source_type in RECORD_SOURCES:
+    if source_type in RECORD_SOURCES or (
+        source_type == "cisa_advisory" and document.get("cve_id")
+    ):
         # A CVE record's fields form one coherent piece of evidence.
         parts = [("structured_record", text)]
     else:
