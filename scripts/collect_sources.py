@@ -107,6 +107,19 @@ def _merge_table_cells(row, groups):
     return merged
 
 
+def _printed_page_number(page):
+    """Read the small numeric footer used as the document's printed page label."""
+    candidates = [
+        word for word in page.extract_words()
+        if word["text"].isdigit()
+        and len(word["text"]) <= 3
+        and word["top"] >= page.height - 70
+    ]
+    if not candidates:
+        return ""
+    return max(candidates, key=lambda word: word["top"])["text"]
+
+
 def extract_pdf(content: bytes):
     """Extract page prose separately from tables and render table rows as labeled text."""
     sections = []
@@ -206,7 +219,10 @@ def extract_pdf(content: bytes):
                     if cleaned_prose:
                         page_parts.append(cleaned_prose)
 
-            sections.append((f"Page {page_number}", clean("\n\n".join(page_parts))))
+            printed_page = _printed_page_number(page)
+            page_marker = f"[[PAGE:{page_number};PRINTED:{printed_page}]]"
+            page_text = clean("\n\n".join(page_parts))
+            sections.append((f"Page {page_number}", f"{page_marker}\n{page_text}"))
 
     print(f"NIST table extraction: {table_count} tables found")
     return sections

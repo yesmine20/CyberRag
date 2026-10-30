@@ -1,9 +1,10 @@
 title: NIST SP 800-61 Rev. 3
 source_url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
 source_type: nist
-retrieved: 2026-10-29
+retrieved: 2026-10-30
 ---
 ## Page 1
+[[PAGE:1;PRINTED:]]
 NIST Special Publication 800
 NIST SP 800-61r3
 Incident Response Recommendations
@@ -18,6 +19,7 @@ This publication is available free of charge from:
 https://doi.org/10.6028/NIST.SP.800-61r3
 
 ## Page 2
+[[PAGE:2;PRINTED:]]
 NIST Special Publication 800
 NIST SP 800-61r3
 Incident Response Recommendations
@@ -42,6 +44,7 @@ National Institute of Standards and Technology
 Craig Burkhardt, Acting Under Secretary of Commerce for Standards and Technology and Acting NIST Director
 
 ## Page 3
+[[PAGE:3;PRINTED:]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Certain equipment, instruments, software, or materials, commercial or non-commercial, are identified in this
@@ -81,6 +84,7 @@ Cybersecurity Risk Management: A CSF 2.0 Community Profile. (National Institute 
 Gaithersburg, MD), NIST Special Publication (SP) NIST SP 800-61r3. https://doi.org/10.6028/NIST.SP.800-61r3
 
 ## Page 4
+[[PAGE:4;PRINTED:]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Author ORCID iDs
@@ -99,6 +103,7 @@ including related content, potential updates, and document history.
 All comments are subject to release under the Freedom of Information Act (FOIA).
 
 ## Page 5
+[[PAGE:5;PRINTED:]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Abstract
@@ -127,6 +132,7 @@ activities with industry, government, and academic organizations.
 i
 
 ## Page 6
+[[PAGE:6;PRINTED:]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Supplemental Content
@@ -145,6 +151,7 @@ All registered trademarks belong to their respective organizations.
 ii
 
 ## Page 7
+[[PAGE:7;PRINTED:]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Patent Disclosure Notice
@@ -161,6 +168,7 @@ infringement in the use of this publication.
 iii
 
 ## Page 8
+[[PAGE:8;PRINTED:]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Table of Contents
@@ -182,6 +190,7 @@ Fig. 2. Incident response life cycle model based on CSF 2.0 Functions ..........
 iv
 
 ## Page 9
+[[PAGE:9;PRINTED:1]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Executive Summary
@@ -218,6 +227,7 @@ of the incident response life cycle framework or model used, every organization 
 incident response into consideration throughout their cybersecurity risk management activities.
 
 ## Page 10
+[[PAGE:10;PRINTED:2]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 1. Introduction
@@ -260,6 +270,7 @@ disruption of services, and the overall impact of incidents. Lessons learned fro
 response activities and root cause analysis help improve cybersecurity risk management and
 
 ## Page 11
+[[PAGE:11;PRINTED:3]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 governance efforts and ensure that the organization is better prepared to identify its current
@@ -299,6 +310,7 @@ documented as a CSF 2.0 Community Profile.
 revision.
 
 ## Page 12
+[[PAGE:12;PRINTED:4]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 2. Incident Response as Part of Cybersecurity Risk Management
@@ -328,6 +340,7 @@ improvement is increasingly necessary for all facets of cybersecurity risk manag
 to keep up with modern threats.
 
 ## Page 13
+[[PAGE:13;PRINTED:5]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Fig. 2 shows a high-level incident response life cycle model based on the six CSF 2.0 Functions,
@@ -356,6 +369,7 @@ all Functions are fed into Improvement, and those lessons are analyzed, prioriti
 inform all of the Functions. This reflects that organizations can learn new lessons at all times
 
 ## Page 14
+[[PAGE:14;PRINTED:6]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 (e.g., detecting the presence of a new threat and characterizing its behavior) and communicate
@@ -397,6 +411,7 @@ responsibilities will differ for each organization and may also differ within an
 on the nature of a particular incident.
 
 ## Page 15
+[[PAGE:15;PRINTED:7]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Examples of incident response roles and responsibilities include the following:
@@ -443,6 +458,7 @@ personnel). Having a media engagement strategy in place can greatly aid in this
 situation.
 
 ## Page 16
+[[PAGE:16;PRINTED:8]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 • Human resources. Certain human resources practices should consider cybersecurity risk
@@ -485,6 +501,7 @@ same key elements:
 • Scope of the policy (i.e., to whom and what it applies and under what circumstances)
 
 ## Page 17
+[[PAGE:17;PRINTED:9]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 • Definition of events, cybersecurity incidents, investigations, and related terms
@@ -510,6 +527,7 @@ Incident & Vulnerability Response Playbooks [CISA-PB] for incident response play
 examples.
 
 ## Page 18
+[[PAGE:18;PRINTED:10]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 3. CSF 2.0 Community Profile for Cyber Incident Risk Management
@@ -550,6 +568,7 @@ Technologies mentioned in recommendations, considerations, and notes are example
 this writing and may become outdated.
 
 ## Page 19
+[[PAGE:19;PRINTED:11]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Some recommendations, considerations, and notes use terms that are not defined in this
@@ -587,6 +606,7 @@ Row 5: CSF Element: GV.OC-03 | CSF Element Description: Legal, regulatory, and c
 contractual requirements include all requirements related to incident
 
 ## Page 20
+[[PAGE:20;PRINTED:12]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -613,6 +633,7 @@ Row 9: CSF Element: GV.RM-05 | CSF Element Description: Lines of communication a
 Row 10: CSF Element: GV.RM-06 | CSF Element Description: A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated | Priority: Medium | Recommendations, Considerations, Notes: N1: Having a standardized method for calculating cybersecurity risks can aid in prioritizing response and recovery efforts and in comparing the estimated and actual impacts of incidents. N2: Such a method can also be used to establish criteria and inform decision
 
 ## Page 21
+[[PAGE:21;PRINTED:13]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -639,6 +660,7 @@ Row 9: CSF Element: GV.PO-01 | CSF Element Description: Policy for managing cybe
 Row 10: CSF Element: GV.PO-02 | CSF Element Description: Policy for managing cybersecurity risks is reviewed, | Priority: Low
 
 ## Page 22
+[[PAGE:22;PRINTED:14]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -665,6 +687,7 @@ Row 9: CSF Element: GV.SC-03 | CSF Element Description: Cybersecurity supply cha
 Row 10: CSF Element: GV.SC-04 | CSF Element Description: Suppliers are known and prioritized by criticality | Priority: Low
 
 ## Page 23
+[[PAGE:23;PRINTED:15]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -691,6 +714,7 @@ Row 9: CSF Element: ID.AM-01 | CSF Element Description: Inventories of hardware 
 are maintained external hardware used by the organization
 
 ## Page 24
+[[PAGE:24;PRINTED:16]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -715,6 +739,7 @@ Row 8: CSF Element: ID.RA (Risk Assessment) | CSF Element Description: The cyber
 organization assessment is a vast topic that is outside of
 
 ## Page 25
+[[PAGE:25;PRINTED:17]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -729,6 +754,7 @@ Row 3: CSF Element: ID.RA-02 | CSF Element Description: Cyber threat intelligenc
 Row 4: CSF Element: ID.RA-03 | CSF Element Description: Internal and external threats to the organization are identified and recorded | Priority: Medium | Recommendations, Considerations, Notes: R1: Identify internal and external threats during routine operations and from CTI. N1: Other possible methods that organizations could consider for identifying
 
 ## Page 26
+[[PAGE:26;PRINTED:18]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -747,6 +773,7 @@ Row 5: CSF Element: ID.RA-07 | CSF Element Description: Changes and exceptions a
 Row 6: CSF Element: ID.RA-08 | CSF Element Description: Processes for receiving, analyzing, and responding to vulnerability disclosures are established | Priority: Medium | Recommendations, Considerations, Notes: N1: A vulnerability disclosure is when a third party reports a suspected vulnerability in one of the organization’s systems to the organization. N2: See [SP800-216] for more information on vulnerability disclosure. N3: See Section 4.5.2 of [SP800-150] for guidance on using data formats that may
 
 ## Page 27
+[[PAGE:27;PRINTED:19]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -767,6 +794,7 @@ Row 6: CSF Element: ID.IM-02 | CSF Element Description: Improvements are identif
 Row 7: CSF Element: ID.IM-03 | CSF Element Description: Improvements are identified from the execution of operational processes, procedures, and activities | Priority: High | Recommendations, Considerations, Notes: N1: The execution of operational processes, procedures, and activities includes all incident response and recovery efforts. N2: Improvements that affect incident response can be made to the incident response program itself (e.g., plan, policy, processes, procedures) or to other aspects of the organization’s cybersecurity risk management activities (e.g., identifying TTPs that are not currently being blocked by safeguards or flagged by detection technologies). N3: Improvements are often identified when creating follow-up reports for incidents or holding “lessons learned” meetings when an incident’s recovery efforts are concluding, especially if the incident was major. This provides an opportunity to review what happened, what actions were taken, and how effective those actions were, as well as hear from all
 
 ## Page 28
+[[PAGE:28;PRINTED:20]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -779,6 +807,7 @@ Row 2: CSF Element: ID.IM-04 | CSF Element Description: Incident response plans 
 Row 3: CSF Element: PR (Protect) | CSF Element Description: Safeguards to manage the organization’s cybersecurity risks are used | Priority: Medium | Recommendations, Considerations, Notes: N1: Lowering the number of incidents shortens operational disruptions, allows response teams to focus on high-impact situations, and reduces the impact of incidents that do occur (e.g., by making it harder for attackers to move laterally throughout an environment and, thus, slowing them down). N2: Understanding the protection mechanisms in place can help personnel deploy methods to detect protection failures and bypasses.
 
 ## Page 29
+[[PAGE:29;PRINTED:21]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -807,6 +836,7 @@ Row 10: CSF Element: PR.AT-01 | CSF Element Description: Personnel are provided 
 Row 11: CSF Element: PR.AT-02 | CSF Element Description: Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind | Priority: Medium | Recommendations, Considerations, Notes: R1: Role-based training should include incident-related responsibilities. N1: See the notes for PR.
 
 ## Page 30
+[[PAGE:30;PRINTED:22]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -839,6 +869,7 @@ Row 12: CSF Element: PR.PS-05 | CSF Element Description: Installation and execut
 Row 13: CSF Element: PR.PS-06 | CSF Element Description: Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle | Priority: Medium | Recommendations, Considerations, Notes: N1: For more information on secure software development practices, including responding to vulnerabilities or incidents that involve released software, see [SP800- 218]. N2: See the notes for PR.
 
 ## Page 31
+[[PAGE:31;PRINTED:23]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -874,6 +905,7 @@ Row 1: CSF Element: DE (Detect) | CSF Element Description: Possible cybersecurit
 Row 2: CSF Element: DE.CM (Continuous Monitoring) | CSF Element Description: Assets are monitored to find anomalies, indicators of compromise, and other potentially adverse events | Priority: High | Recommendations, Considerations, Notes: R1: Continuous monitoring for unauthorized activity, deviations from expected activity, and changes in security posture should involve the following types of assets at all times: networks and network services; computing hardware and software, runtime environments, and their data; the physical environment; personnel activity and technology usage; and external service provider activities. C1: Consider using cyber threat information with continuous monitoring to help identify potentially malicious activities that may have otherwise been considered benign.
 
 ## Page 32
+[[PAGE:32;PRINTED:24]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -892,6 +924,7 @@ Row 5: CSF Element: DE.CM-06 | CSF Element Description: External service provide
 Row 6: CSF Element: DE.CM-09 | CSF Element Description: Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events | Priority: High | Recommendations, Considerations, Notes: R1: Monitor email, web, file sharing, collaboration services, and other common attack vectors to detect malware, phishing, data leaks, exfiltration, and other adverse events. R2: Monitor authentication attempts to identify attacks against credentials and unauthorized credential use. R3: Monitor software and hardware configurations for deviations from security baselines. R4: Monitor hardware and software, including cybersecurity protection mechanisms, for signs of tampering, failure, or compromise. R5: Monitor endpoints for cyber health issues (e.g., missing patches, malware infections, or unauthorized software), and redirect endpoints with issues to a remediation environment before access is authorized.
 
 ## Page 33
+[[PAGE:33;PRINTED:25]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -904,6 +937,7 @@ Row 2: CSF Element: DE.AE-02 | CSF Element Description: Potentially adverse even
 Row 3: CSF Element: DE.AE-03 | CSF Element Description: Information is correlated from multiple sources | Priority: High | Recommendations, Considerations, Notes: R1: Constantly transfer the log data generated by other sources to a relatively small number of log servers. R2: Use event correlation technology (e.g., SIEM, SOAR) to gather pieces of related data captured by multiple sources. R3: Utilize CTI to help correlate events among log sources.
 
 ## Page 34
+[[PAGE:34;PRINTED:26]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -922,6 +956,7 @@ Row 5: CSF Element: RS (Respond) | CSF Element Description: Actions regarding a 
 Row 6: CSF Element: RS.MA (Incident Management) | CSF Element Description: Responses to detected cybersecurity incidents are managed | Priority: High | Recommendations, Considerations, Notes: N1: Incident management involves overseeing responses to all incidents and shifting priorities and resources as needed. Evaluating the overall risk from an incident and applying the appropriate prioritization are perhaps the most critical decision points in the incident response process. R1: Because of resource limitations, incidents should not be handled on a first- come, first-served basis. R2: Incident triage, prioritization, escalation, and elevation and decisions regarding when to initiate recovery processes should all be based on a set of risk evaluation factors. This set can range
 
 ## Page 35
+[[PAGE:35;PRINTED:27]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -936,6 +971,7 @@ Row 3: CSF Element: RS.MA-02 | CSF Element Description: Incident reports are tri
 Row 4: CSF Element: RS.MA-03 | CSF Element Description: Incidents are categorized and prioritized | Priority: High | Recommendations, Considerations, Notes: R1: Perform a more detailed review of incidents to help categorize them by incident type (e.g., data breach, ransomware, account takeover, denial of service).
 
 ## Page 36
+[[PAGE:36;PRINTED:28]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -952,6 +988,7 @@ Row 4: CSF Element: RS.AN (Incident Analysis) | CSF Element Description: Investi
 Row 5: CSF Element: RS.AN-03 | CSF Element Description: Analysis is performed to establish what has taken place during an incident and the root cause of the incident | Priority: High | Recommendations, Considerations, Notes: R1: Determine the sequence of events that have occurred during the incident and which assets and resources were involved in each of those events. R2: Attempt to determine what vulnerabilities, threats, and threat actors were directly or indirectly involved in the incident. R3: Analyze the incident to find the underlying or systemic root causes. R4: Check any deployed cyber deception technology for additional information on attacker behavior.
 
 ## Page 37
+[[PAGE:37;PRINTED:29]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -966,6 +1003,7 @@ Row 3: CSF Element: RS.AN-07 | CSF Element Description: Incident data and metada
 Row 4: CSF Element: RS.AN-08 | CSF Element Description: An incident’s magnitude is estimated and validated | Priority: High | Recommendations, Considerations, Notes: N1: Determining the incident’s magnitude is often one of the most challenging aspects of incident response. R1: Look for indicators of compromise, evidence of persistence, and other signs of an incident on both the assets known to be targeted and other potential targets.
 
 ## Page 38
+[[PAGE:38;PRINTED:30]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -978,6 +1016,7 @@ Row 2: CSF Element: RS.CO (Incident Response Reporting and Communication) | CSF 
 Row 3: CSF Element: RS.CO-02 | CSF Element Description: Internal and external stakeholders are notified of incidents | Priority: High | Recommendations, Considerations, Notes: R1: When an incident is analyzed and prioritized, the incident response team should coordinate with the appropriate individuals inside and outside of the organization so that all who need to be involved will play their roles. R2: Follow established procedures concerning incident coordination that include what must be reported to whom and at what times (e.g., initial notification, regular status updates). R3: Perform notifications in compliance with the current incident notification- related laws and regulations that pertain to the organization’s sectors, geographic locations, customer locations, and any other characteristics that apply to the organization. Incident notification is an evolving topic, and new laws and regulations are being established frequently.
 
 ## Page 39
+[[PAGE:39;PRINTED:31]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -988,6 +1027,7 @@ Row 1: CSF Element: Continuation from previous page (before page 39) | Recommend
 Row 2: CSF Element: RS.CO-03 | CSF Element Description: Information is shared with designated internal and external stakeholders | Priority: High | Recommendations, Considerations, Notes: N1: Voluntary incident information sharing is often mutually beneficial because the same threats and attacks simultaneously affect multiple organizations. An example is sharing information about observed TTPs with a sector-specific Information Sharing and Analysis Center (ISAC). N2: Sharing defensive tactics between organizations can enhance overall situational awareness and increase the resiliency of all. There is a cost to threat actors to develop or purchase exploits and to deploy them. The effective identification and dissemination of detection techniques lowers the attackers’ return on investment and increases their costs. N3: Incident handlers might coordinate their efforts with colleagues at partner organizations to share tactical, technical information on mitigating an attack that spans those organizations. The organizations participating in this type of relationship are usually peers without authority over each other. In addition to choosing to share information, they may also pool resources to solve common problems. R1: Securely share information with stakeholders consistent with the organization’s response plans and information sharing agreements, including contracts with suppliers. R2: Regularly update senior leadership on the status of major incidents. R3: Notify human resources when malicious insider activity has occurred. R4: Establish and follow media communications procedures for incident response that comply with the
 
 ## Page 40
+[[PAGE:40;PRINTED:32]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -1000,6 +1040,7 @@ Row 2: CSF Element: RS.MI (Incident Mitigation) | CSF Element Description: Activ
 Row 3: CSF Element: RS.MI-01 | CSF Element Description: Incidents are contained | Priority: High | Recommendations, Considerations, Notes: N1: Containment refers to preventing the expansion of an incident. Containment can prevent additional damage and avoid overwhelming the organization’s resources. Most incidents require some form of containment. C1: Consider configuring cybersecurity technologies (e.g., antivirus software) and the cybersecurity features of other technologies (e.g., operating systems, network infrastructure devices) to automatically perform some containment actions, like quarantining malware, transferring a compromised endpoint to an isolated remediation network, or halting the execution of an infected container. C2: Consider authorizing third parties (e.g., the organization’s internet service providers and cloud service providers) to automatically act to contain certain types
 
 ## Page 41
+[[PAGE:41;PRINTED:33]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -1012,6 +1053,7 @@ Row 2: CSF Element: RS.MI-02 | CSF Element Description: Incidents are eradicated
 Row 3: CSF Element: RC (Recover) | CSF Element Description: Assets and operations affected by a cybersecurity incident are restored | Priority: High | Recommendations, Considerations, Notes: N1: During incident recovery, personnel restore systems to normal operations, confirm that the systems are functioning normally, and (if applicable) remediate vulnerabilities to prevent similar incidents. N2: Recovery operations include restoring systems from clean backups, rebuilding systems, replacing compromised files with clean versions, installing patches, changing passwords, and tightening security controls. In intrusions where the threat actor is highly sophisticated and the full scope of their tactics is not revealed, it may be necessary to go as far as replacing the hardware (e.g., bare metal) of all of the compromised systems. N3: For more information on incident recovery, see [SP800-184].
 
 ## Page 42
+[[PAGE:42;PRINTED:34]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -1032,6 +1074,7 @@ Row 6: CSF Element: RC.RP-05 | CSF Element Description: The integrity of restore
 Row 7: CSF Element: RC.RP-06 | CSF Element Description: The end of incident recovery is declared based on criteria, and incident-related documentation is completed | Priority: High | Recommendations, Considerations, Notes: R1: Prepare an after-action report that documents the incident itself, the response and recovery actions taken, and lessons learned.
 
 ## Page 43
+[[PAGE:43;PRINTED:35]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 
@@ -1048,6 +1091,7 @@ Row 4: CSF Element: RC.CO-03 | CSF Element Description: Recovery activities and 
 Row 5: CSF Element: RC.CO-04 | CSF Element Description: Public updates on incident recovery are shared using approved methods and messaging | Priority: High | Recommendations, Considerations, Notes: R1: Follow the organization’s breach notification procedures for recovering from a data breach incident. R2: Explain the steps being taken to recover from the incident and to prevent a recurrence.
 
 ## Page 44
+[[PAGE:44;PRINTED:36]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 References
@@ -1088,6 +1132,7 @@ Special Publication (SP) NIST SP 800-37r2.
 https://doi.org/10.6028/NIST.SP.800-37r2
 
 ## Page 45
+[[PAGE:45;PRINTED:37]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 [SP800-61r2] Cichonski PR, Millar T, Grance T, Scarfone KA (2012) Computer Security
@@ -1125,6 +1170,7 @@ Gaithersburg, MD), NIST Special Publication (SP) NIST SP 800-218.
 https://doi.org/10.6028/NIST.SP.800-218
 
 ## Page 46
+[[PAGE:46;PRINTED:38]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Appendix A. List of Symbols, Abbreviations, and Acronyms
@@ -1160,6 +1206,7 @@ TTPs
 Tactics, Techniques, and Procedures
 
 ## Page 47
+[[PAGE:47;PRINTED:39]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Appendix B. Glossary
@@ -1200,6 +1247,7 @@ operations of a system, resulting in a security incident or violation of the sys
 adapted]
 
 ## Page 48
+[[PAGE:48;PRINTED:40]]
 NIST SP 800-61r3 Incident Response Recommendations and
 April 2025 Considerations for Cyber Risk Management
 Appendix C. Change Log

@@ -1,7 +1,7 @@
 title: NIST SP 800-61 Rev. 3
 source_url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
 source_type: nist
-retrieved: 2026-10-29
+retrieved: 2026-10-30
 version: Rev. 3
 ---
 ## 2.2. Incident Response Roles and Responsibilities
@@ -13,6 +13,7 @@ wide variety of roles and responsibilities and may be spread around the world. R
 responsibilities will differ for each organization and may also differ within an organization based
 on the nature of a particular incident.
 
+[[PAGE:15;PRINTED:7]]
 Examples of incident response roles and responsibilities include the following:
 • Leadership. The organization’s leadership team oversees incident response, allocates
 funding, and may have decision-making authority on high-impact response actions, such
@@ -56,6 +57,7 @@ media learns of incidents through alternate sources (i.e., not through public af
 personnel). Having a media engagement strategy in place can greatly aid in this
 situation.
 
+[[PAGE:16;PRINTED:8]]
 • Human resources. Certain human resources practices should consider cybersecurity risk
 management, including pre-employment screening and employee onboarding,
 offboarding, and position changes. Human resources may also be involved if an
@@ -113,6 +115,8 @@ Row 5: CSF Element: GV.OC-03 | CSF Element Description: Legal, regulatory, and c
 
 contractual requirements include all requirements related to incident
 
+[[PAGE:20;PRINTED:12]]
+
 Extracted table 1 (page 20):
 
 Row 1: CSF Element: Continuation from previous page (before page 20) | CSF Element Description: regarding cybersecurity — including privacy and civil liberties obligations — are understood and managed | Recommendations, Considerations, Notes: notifications, data breach reporting, and other aspects of incident response.
@@ -134,6 +138,8 @@ Row 8: CSF Element: GV.RM-04 | CSF Element Description: Strategic direction that
 Row 9: CSF Element: GV.RM-05 | CSF Element Description: Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties | Priority: Low
 
 Row 10: CSF Element: GV.RM-06 | CSF Element Description: A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated | Priority: Medium | Recommendations, Considerations, Notes: N1: Having a standardized method for calculating cybersecurity risks can aid in prioritizing response and recovery efforts and in comparing the estimated and actual impacts of incidents. N2: Such a method can also be used to establish criteria and inform decision
+
+[[PAGE:21;PRINTED:13]]
 
 Extracted table 1 (page 21):
 
@@ -157,6 +163,8 @@ Row 9: CSF Element: GV.PO-01 | CSF Element Description: Policy for managing cybe
 
 Row 10: CSF Element: GV.PO-02 | CSF Element Description: Policy for managing cybersecurity risks is reviewed, | Priority: Low
 
+[[PAGE:22;PRINTED:14]]
+
 Extracted table 1 (page 22):
 
 Row 1: CSF Element: Continuation from previous page (before page 22) | CSF Element Description: updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mission
@@ -178,6 +186,8 @@ Row 8: CSF Element: GV.SC-02 | CSF Element Description: Cybersecurity roles and 
 Row 9: CSF Element: GV.SC-03 | CSF Element Description: Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes | Priority: Low
 
 Row 10: CSF Element: GV.SC-04 | CSF Element Description: Suppliers are known and prioritized by criticality | Priority: Low
+
+[[PAGE:23;PRINTED:15]]
 
 Extracted table 1 (page 23):
 
@@ -201,6 +211,8 @@ Row 9: CSF Element: ID.AM-01 | CSF Element Description: Inventories of hardware 
 
 are maintained external hardware used by the organization
 
+[[PAGE:24;PRINTED:16]]
+
 Extracted table 1 (page 24):
 
 Row 1: CSF Element: Continuation from previous page (before page 24) | Recommendations, Considerations, Notes: available for use in finding and addressing vulnerabilities, monitoring operations and usage to detect adverse cybersecurity events, and identifying “shadow IT” usage.
@@ -221,6 +233,8 @@ Row 8: CSF Element: ID.RA (Risk Assessment) | CSF Element Description: The cyber
 
 organization assessment is a vast topic that is outside of
 
+[[PAGE:25;PRINTED:17]]
+
 Extracted table 1 (page 25):
 
 Row 1: CSF Element: Continuation from previous page (before page 25) | Recommendations, Considerations, Notes: the scope of this Profile other than to summarize its importance for incident response. N2: See [SP800-37r2] for more information on cybersecurity risk. N3: See [SP800-30r1] for more information on cybersecurity risk assessment.
@@ -230,6 +244,8 @@ Row 2: CSF Element: ID.RA-01 | CSF Element Description: Vulnerabilities in asset
 Row 3: CSF Element: ID.RA-02 | CSF Element Description: Cyber threat intelligence is received from information sharing forums and sources | Priority: High | Recommendations, Considerations, Notes: N1: Cyber threat intelligence (CTI) is threat information that has been aggregated, transformed, analyzed, interpreted, or enriched to provide the necessary context for decision-making processes. Organizations can receive CTI from automated CTI feeds, information sharing forums, and other sources. N2: CTI is useful for incident response and recovery in several ways, including obtaining information on new threats, improving the accuracy of cybersecurity technologies with incident detection or response capabilities, and understanding the tactics, techniques, and procedures (TTPs) used by attackers. TTPs describe the behavior of an actor. Information on threats and their TTPs is widely available through repositories and knowledge bases. N3: [SP800-150] provides guidelines on consuming, using, and storing CTIs, as well as establishing CTI relationships. N4: See the notes for ID.RA.
 
 Row 4: CSF Element: ID.RA-03 | CSF Element Description: Internal and external threats to the organization are identified and recorded | Priority: Medium | Recommendations, Considerations, Notes: R1: Identify internal and external threats during routine operations and from CTI. N1: Other possible methods that organizations could consider for identifying
+
+[[PAGE:26;PRINTED:18]]
 
 Extracted table 1 (page 26):
 
@@ -244,6 +260,8 @@ Row 4: CSF Element: ID.RA-06 | CSF Element Description: Risk responses are chose
 Row 5: CSF Element: ID.RA-07 | CSF Element Description: Changes and exceptions are managed, assessed for risk impact, recorded, and tracked | Priority: Medium | Recommendations, Considerations, Notes: N1: See the notes for ID.RA.
 
 Row 6: CSF Element: ID.RA-08 | CSF Element Description: Processes for receiving, analyzing, and responding to vulnerability disclosures are established | Priority: Medium | Recommendations, Considerations, Notes: N1: A vulnerability disclosure is when a third party reports a suspected vulnerability in one of the organization’s systems to the organization. N2: See [SP800-216] for more information on vulnerability disclosure. N3: See Section 4.5.2 of [SP800-150] for guidance on using data formats that may
+
+[[PAGE:27;PRINTED:19]]
 
 Extracted table 1 (page 27):
 
@@ -261,6 +279,8 @@ Row 6: CSF Element: ID.IM-02 | CSF Element Description: Improvements are identif
 
 Row 7: CSF Element: ID.IM-03 | CSF Element Description: Improvements are identified from the execution of operational processes, procedures, and activities | Priority: High | Recommendations, Considerations, Notes: N1: The execution of operational processes, procedures, and activities includes all incident response and recovery efforts. N2: Improvements that affect incident response can be made to the incident response program itself (e.g., plan, policy, processes, procedures) or to other aspects of the organization’s cybersecurity risk management activities (e.g., identifying TTPs that are not currently being blocked by safeguards or flagged by detection technologies). N3: Improvements are often identified when creating follow-up reports for incidents or holding “lessons learned” meetings when an incident’s recovery efforts are concluding, especially if the incident was major. This provides an opportunity to review what happened, what actions were taken, and how effective those actions were, as well as hear from all
 
+[[PAGE:28;PRINTED:20]]
+
 Extracted table 1 (page 28):
 
 Row 1: CSF Element: Continuation from previous page (before page 28) | Recommendations, Considerations, Notes: parties involved in the incident. Such a meeting can help identify and prioritize potential improvements to the organization’s incident response program and cybersecurity risk management efforts.
@@ -268,6 +288,8 @@ Row 1: CSF Element: Continuation from previous page (before page 28) | Recommend
 Row 2: CSF Element: ID.IM-04 | CSF Element Description: Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved | Priority: High | Recommendations, Considerations, Notes: N1: Several types of cybersecurity plans are relevant to incident response, including 1) incident response plans, which provide the roadmap for implementing the incident response capability; 2) vulnerability management plans, which help identify and assess all types of vulnerabilities and prioritize, test, and implement risk responses; and 3) business continuity plans. R1: Synchronize business continuity plans with incident response plans since incidents can undermine business resilience. R2: Review and update all cybersecurity plans periodically or when a need for significant improvements is identified. R3: Base each cybersecurity plan on the organization’s unique requirements, mission, size, structure, and functions. R4: Each cybersecurity plan should identify the resources and management support needed to carry it out successfully. N2: Business continuity planning professionals who are made aware of cybersecurity incidents and their impacts can fine-tune business impact assessments, risk assessments, and continuity of operations plans. Further, because business continuity planners have extensive expertise in minimizing operational disruption during severe circumstances, they may be valuable in planning responses to specific incident types, such as denial-of- service (DoS) conditions.
 
 Row 3: CSF Element: PR (Protect) | CSF Element Description: Safeguards to manage the organization’s cybersecurity risks are used | Priority: Medium | Recommendations, Considerations, Notes: N1: Lowering the number of incidents shortens operational disruptions, allows response teams to focus on high-impact situations, and reduces the impact of incidents that do occur (e.g., by making it harder for attackers to move laterally throughout an environment and, thus, slowing them down). N2: Understanding the protection mechanisms in place can help personnel deploy methods to detect protection failures and bypasses.
+
+[[PAGE:29;PRINTED:21]]
 
 Extracted table 1 (page 29):
 
@@ -292,6 +314,8 @@ Row 9: CSF Element: PR.AT (Awareness and Training) | CSF Element Description: Th
 Row 10: CSF Element: PR.AT-01 | CSF Element Description: Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind | Priority: Medium | Recommendations, Considerations, Notes: N1: See the notes for PR.
 
 Row 11: CSF Element: PR.AT-02 | CSF Element Description: Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind | Priority: Medium | Recommendations, Considerations, Notes: R1: Role-based training should include incident-related responsibilities. N1: See the notes for PR.
+
+[[PAGE:30;PRINTED:22]]
 
 Extracted table 1 (page 30):
 
@@ -320,6 +344,8 @@ Row 11: CSF Element: PR.PS-04 | CSF Element Description: Log records are generat
 Row 12: CSF Element: PR.PS-05 | CSF Element Description: Installation and execution of unauthorized software are prevented | Priority: Medium | Recommendations, Considerations, Notes: N1: See the notes for PR.
 
 Row 13: CSF Element: PR.PS-06 | CSF Element Description: Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle | Priority: Medium | Recommendations, Considerations, Notes: N1: For more information on secure software development practices, including responding to vulnerabilities or incidents that involve released software, see [SP800- 218]. N2: See the notes for PR.
+
+[[PAGE:31;PRINTED:23]]
 
 Extracted table 1 (page 31):
 
@@ -353,6 +379,8 @@ Row 1: CSF Element: DE (Detect) | CSF Element Description: Possible cybersecurit
 
 Row 2: CSF Element: DE.CM (Continuous Monitoring) | CSF Element Description: Assets are monitored to find anomalies, indicators of compromise, and other potentially adverse events | Priority: High | Recommendations, Considerations, Notes: R1: Continuous monitoring for unauthorized activity, deviations from expected activity, and changes in security posture should involve the following types of assets at all times: networks and network services; computing hardware and software, runtime environments, and their data; the physical environment; personnel activity and technology usage; and external service provider activities. C1: Consider using cyber threat information with continuous monitoring to help identify potentially malicious activities that may have otherwise been considered benign.
 
+[[PAGE:32;PRINTED:24]]
+
 Extracted table 1 (page 32):
 
 Row 1: CSF Element: Continuation from previous page (before page 32) | Recommendations, Considerations, Notes: R2: Tune the continuous monitoring technologies to reduce false positives and false negatives to acceptable levels.
@@ -367,6 +395,8 @@ Row 5: CSF Element: DE.CM-06 | CSF Element Description: External service provide
 
 Row 6: CSF Element: DE.CM-09 | CSF Element Description: Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events | Priority: High | Recommendations, Considerations, Notes: R1: Monitor email, web, file sharing, collaboration services, and other common attack vectors to detect malware, phishing, data leaks, exfiltration, and other adverse events. R2: Monitor authentication attempts to identify attacks against credentials and unauthorized credential use. R3: Monitor software and hardware configurations for deviations from security baselines. R4: Monitor hardware and software, including cybersecurity protection mechanisms, for signs of tampering, failure, or compromise. R5: Monitor endpoints for cyber health issues (e.g., missing patches, malware infections, or unauthorized software), and redirect endpoints with issues to a remediation environment before access is authorized.
 
+[[PAGE:33;PRINTED:25]]
+
 Extracted table 1 (page 33):
 
 Row 1: CSF Element: DE.AE (Adverse Event Analysis) | CSF Element Description: Anomalies, indicators of compromise, and other potentially adverse events are analyzed to characterize the events and detect cybersecurity incidents | Priority: High | Recommendations, Considerations, Notes: N1: Adverse event analysis involves studying the data on potentially adverse events collected by continuous monitoring to find possible attacks and compromises and declaring when an incident has occurred so as to initiate incident response activities. R1: The volume of potentially adverse events to be analyzed is generally quite high, so organizations should rely on technical solutions that filter large event datasets down to a subset that is suitable for human viewing and analysis. N2: The fidelity of events varies based on many factors. Anomalies may have benign or malicious foundations. Some incidents are relatively easy to find amid the noise, while others require deep, specialized technical knowledge and experience. N3: CTI can be invaluable in detecting malicious activity early, reducing its impact, and shortening recovery time. Signs of an incident may be more obvious later in the attack life cycle, but the incident’s impact and scope may be much larger. R2: Organizations should strive to find incidents earlier in the attack life cycle and take a proactive approach to incident detection and response.
@@ -374,6 +404,8 @@ Row 1: CSF Element: DE.AE (Adverse Event Analysis) | CSF Element Description: An
 Row 2: CSF Element: DE.AE-02 | CSF Element Description: Potentially adverse events are analyzed to better understand associated activities | Priority: High | Recommendations, Considerations, Notes: R1: Use tools (e.g., security information and event management [SIEM]; security orchestration, automation, and response [SOAR]) to continuously monitor log events for known malicious and suspicious activity and to generate reports on their findings. R2: Utilize up-to-date CTI in log analysis tools to improve detection accuracy and characterize threat actors, their methods, and indicators of compromise. R3: Regularly conduct manual reviews of log events for technologies that cannot be sufficiently monitored through automation.
 
 Row 3: CSF Element: DE.AE-03 | CSF Element Description: Information is correlated from multiple sources | Priority: High | Recommendations, Considerations, Notes: R1: Constantly transfer the log data generated by other sources to a relatively small number of log servers. R2: Use event correlation technology (e.g., SIEM, SOAR) to gather pieces of related data captured by multiple sources. R3: Utilize CTI to help correlate events among log sources.
+
+[[PAGE:34;PRINTED:26]]
 
 Extracted table 1 (page 34):
 
@@ -389,6 +421,8 @@ Row 5: CSF Element: RS (Respond) | CSF Element Description: Actions regarding a 
 
 Row 6: CSF Element: RS.MA (Incident Management) | CSF Element Description: Responses to detected cybersecurity incidents are managed | Priority: High | Recommendations, Considerations, Notes: N1: Incident management involves overseeing responses to all incidents and shifting priorities and resources as needed. Evaluating the overall risk from an incident and applying the appropriate prioritization are perhaps the most critical decision points in the incident response process. R1: Because of resource limitations, incidents should not be handled on a first- come, first-served basis. R2: Incident triage, prioritization, escalation, and elevation and decisions regarding when to initiate recovery processes should all be based on a set of risk evaluation factors. This set can range
 
+[[PAGE:35;PRINTED:27]]
+
 Extracted table 1 (page 35):
 
 Row 1: CSF Element: Continuation from previous page (before page 35) | Recommendations, Considerations, Notes: from simple to incredibly complex, depending on the needs and maturity of an organization. N2: Examples of possible risk evaluation factors include asset criticality, functional impact of the incident, data impact of the incident, stage of observed activity, threat actor characterization, and recoverability. R3: The incident response status should be tracked for each incident along with pertinent information, such as an incident summary, indicators of compromise related to the incident, the status and expected time frame for each assigned action, and next steps to be taken.
@@ -398,6 +432,8 @@ Row 2: CSF Element: RS.MA-01 | CSF Element Description: The incident response pl
 Row 3: CSF Element: RS.MA-02 | CSF Element Description: Incident reports are triaged and validated | Priority: High | Recommendations, Considerations, Notes: R1: Perform a preliminary review of a new incident report to verify that a cybersecurity incident has occurred, then estimate the severity of the incident and the level of urgency needed to respond to it. R2: Have mechanisms in place for third parties to report possible incidents that involve the organization. Reports should be carefully monitored and taken seriously. For example, the organization might be contacted by a party claiming that its systems are being attacked by a system at the organization. External users may report other indicators, such as an unavailable service. Other incident response teams may also report incidents to the organization.
 
 Row 4: CSF Element: RS.MA-03 | CSF Element Description: Incidents are categorized and prioritized | Priority: High | Recommendations, Considerations, Notes: R1: Perform a more detailed review of incidents to help categorize them by incident type (e.g., data breach, ransomware, account takeover, denial of service).
+
+[[PAGE:36;PRINTED:28]]
 
 Extracted table 1 (page 36):
 
@@ -411,6 +447,8 @@ Row 4: CSF Element: RS.AN (Incident Analysis) | CSF Element Description: Investi
 
 Row 5: CSF Element: RS.AN-03 | CSF Element Description: Analysis is performed to establish what has taken place during an incident and the root cause of the incident | Priority: High | Recommendations, Considerations, Notes: R1: Determine the sequence of events that have occurred during the incident and which assets and resources were involved in each of those events. R2: Attempt to determine what vulnerabilities, threats, and threat actors were directly or indirectly involved in the incident. R3: Analyze the incident to find the underlying or systemic root causes. R4: Check any deployed cyber deception technology for additional information on attacker behavior.
 
+[[PAGE:37;PRINTED:29]]
+
 Extracted table 1 (page 37):
 
 Row 1: CSF Element: Continuation from previous page (before page 37) | Recommendations, Considerations, Notes: N1: This information may also be helpful for identifying weaknesses in cybersecurity risk management that should be addressed to prevent similar incidents from occurring in the future.
@@ -421,6 +459,8 @@ Row 3: CSF Element: RS.AN-07 | CSF Element Description: Incident data and metada
 
 Row 4: CSF Element: RS.AN-08 | CSF Element Description: An incident’s magnitude is estimated and validated | Priority: High | Recommendations, Considerations, Notes: N1: Determining the incident’s magnitude is often one of the most challenging aspects of incident response. R1: Look for indicators of compromise, evidence of persistence, and other signs of an incident on both the assets known to be targeted and other potential targets.
 
+[[PAGE:38;PRINTED:30]]
+
 Extracted table 1 (page 38):
 
 Row 1: CSF Element: Continuation from previous page (before page 38) | Recommendations, Considerations, Notes: Skipping this activity or performing it in a superficial way may cause underestimation of the incident’s magnitude, thus allowing the incident to continue indefinitely on other targets without the organization’s knowledge or monitoring.
@@ -429,11 +469,15 @@ Row 2: CSF Element: RS.CO (Incident Response Reporting and Communication) | CSF 
 
 Row 3: CSF Element: RS.CO-02 | CSF Element Description: Internal and external stakeholders are notified of incidents | Priority: High | Recommendations, Considerations, Notes: R1: When an incident is analyzed and prioritized, the incident response team should coordinate with the appropriate individuals inside and outside of the organization so that all who need to be involved will play their roles. R2: Follow established procedures concerning incident coordination that include what must be reported to whom and at what times (e.g., initial notification, regular status updates). R3: Perform notifications in compliance with the current incident notification- related laws and regulations that pertain to the organization’s sectors, geographic locations, customer locations, and any other characteristics that apply to the organization. Incident notification is an evolving topic, and new laws and regulations are being established frequently.
 
+[[PAGE:39;PRINTED:31]]
+
 Extracted table 1 (page 39):
 
 Row 1: CSF Element: Continuation from previous page (before page 39) | Recommendations, Considerations, Notes: R4: Notify affected third parties of data breaches and other cybersecurity incidents in accordance with regulatory, legal, and contractual requirements. R5: Notify law enforcement agencies and regulatory bodies of incidents based on criteria in the incident response plan and management approval. Designated individuals should contact these parties in a manner consistent with the requirements of the law and the organization’s policies and procedures.
 
 Row 2: CSF Element: RS.CO-03 | CSF Element Description: Information is shared with designated internal and external stakeholders | Priority: High | Recommendations, Considerations, Notes: N1: Voluntary incident information sharing is often mutually beneficial because the same threats and attacks simultaneously affect multiple organizations. An example is sharing information about observed TTPs with a sector-specific Information Sharing and Analysis Center (ISAC). N2: Sharing defensive tactics between organizations can enhance overall situational awareness and increase the resiliency of all. There is a cost to threat actors to develop or purchase exploits and to deploy them. The effective identification and dissemination of detection techniques lowers the attackers’ return on investment and increases their costs. N3: Incident handlers might coordinate their efforts with colleagues at partner organizations to share tactical, technical information on mitigating an attack that spans those organizations. The organizations participating in this type of relationship are usually peers without authority over each other. In addition to choosing to share information, they may also pool resources to solve common problems. R1: Securely share information with stakeholders consistent with the organization’s response plans and information sharing agreements, including contracts with suppliers. R2: Regularly update senior leadership on the status of major incidents. R3: Notify human resources when malicious insider activity has occurred. R4: Establish and follow media communications procedures for incident response that comply with the
+
+[[PAGE:40;PRINTED:32]]
 
 Extracted table 1 (page 40):
 
@@ -443,6 +487,8 @@ Row 2: CSF Element: RS.MI (Incident Mitigation) | CSF Element Description: Activ
 
 Row 3: CSF Element: RS.MI-01 | CSF Element Description: Incidents are contained | Priority: High | Recommendations, Considerations, Notes: N1: Containment refers to preventing the expansion of an incident. Containment can prevent additional damage and avoid overwhelming the organization’s resources. Most incidents require some form of containment. C1: Consider configuring cybersecurity technologies (e.g., antivirus software) and the cybersecurity features of other technologies (e.g., operating systems, network infrastructure devices) to automatically perform some containment actions, like quarantining malware, transferring a compromised endpoint to an isolated remediation network, or halting the execution of an infected container. C2: Consider authorizing third parties (e.g., the organization’s internet service providers and cloud service providers) to automatically act to contain certain types
 
+[[PAGE:41;PRINTED:33]]
+
 Extracted table 1 (page 41):
 
 Row 1: CSF Element: Continuation from previous page (before page 41) | Recommendations, Considerations, Notes: of incidents (e.g., large-scale DDoS attacks) on behalf of the organization. R1: Allow incident handlers to manually select and perform containment actions instead of or in addition to automated containment measures.
@@ -450,6 +496,8 @@ Row 1: CSF Element: Continuation from previous page (before page 41) | Recommend
 Row 2: CSF Element: RS.MI-02 | CSF Element Description: Incidents are eradicated | Priority: High | Recommendations, Considerations, Notes: N1: Eradication refers to mitigating an incident’s effects. After containment, eradication may be necessary to eliminate persistence mechanisms and entry points, such as deleting malware, disabling breached user accounts, and identifying and mitigating all exploited vulnerabilities. R1: Identify all affected hosts and services within the organization so that all flaws and weaknesses can be remediated. C1: Consider configuring cybersecurity technologies and the cybersecurity features of other technologies (e.g., operating systems, network infrastructure devices) to automatically perform some eradication actions. C2: Consider authorizing third parties (e.g., the organization’s internet service providers and cloud service providers) to automatically act to eradicate certain types of incidents on behalf of the organization. R2: Allow incident handlers to manually select and perform eradication actions instead of or in addition to automated eradication measures.
 
 Row 3: CSF Element: RC (Recover) | CSF Element Description: Assets and operations affected by a cybersecurity incident are restored | Priority: High | Recommendations, Considerations, Notes: N1: During incident recovery, personnel restore systems to normal operations, confirm that the systems are functioning normally, and (if applicable) remediate vulnerabilities to prevent similar incidents. N2: Recovery operations include restoring systems from clean backups, rebuilding systems, replacing compromised files with clean versions, installing patches, changing passwords, and tightening security controls. In intrusions where the threat actor is highly sophisticated and the full scope of their tactics is not revealed, it may be necessary to go as far as replacing the hardware (e.g., bare metal) of all of the compromised systems. N3: For more information on incident recovery, see [SP800-184].
+
+[[PAGE:42;PRINTED:34]]
 
 Extracted table 1 (page 42):
 
@@ -467,6 +515,8 @@ Row 6: CSF Element: RC.RP-05 | CSF Element Description: The integrity of restore
 
 Row 7: CSF Element: RC.RP-06 | CSF Element Description: The end of incident recovery is declared based on criteria, and incident-related documentation is completed | Priority: High | Recommendations, Considerations, Notes: R1: Prepare an after-action report that documents the incident itself, the response and recovery actions taken, and lessons learned.
 
+[[PAGE:43;PRINTED:35]]
+
 Extracted table 1 (page 43):
 
 Row 1: CSF Element: RC.CO (Incident | CSF Element Description: Restoration activities are | Priority: High | Recommendations, Considerations, Notes: N1: Incident recovery communication is a
@@ -478,3 +528,5 @@ Row 3: CSF Element: Communication) | CSF Element Description: external parties |
 Row 4: CSF Element: RC.CO-03 | CSF Element Description: Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders | Priority: High | Recommendations, Considerations, Notes: R1: Securely share recovery information, including restoration progress, consistent with response plans and information sharing agreements. R2: Regularly update senior leadership on recovery status and restoration progress for major incidents. R3: Follow the rules and protocols defined in contracts for incident information sharing between the organization and its suppliers. R4: Coordinate crisis communication between the organization and its critical suppliers.
 
 Row 5: CSF Element: RC.CO-04 | CSF Element Description: Public updates on incident recovery are shared using approved methods and messaging | Priority: High | Recommendations, Considerations, Notes: R1: Follow the organization’s breach notification procedures for recovering from a data breach incident. R2: Explain the steps being taken to recover from the incident and to prevent a recurrence.
+
+[[PAGE:44;PRINTED:36]]
