@@ -3,11 +3,5 @@
 __pycache__/
 artifacts/*
 !artifacts/.gitkeep
-# Flux CTI téléchargés et fiches générées à partir de ces flux
-data/raw/cti/
-data/curated/cti/
-
-# Corpus RAG générés
-data/knowledge_base/sources.jsonl
-data/knowledge_base/units.jsonl
-data/knowledge_base/chunks.jsonldata/
+# Données et fichiers générés localement
+data/

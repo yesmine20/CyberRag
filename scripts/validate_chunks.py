@@ -64,9 +64,7 @@ def validate():
         for unit in units
         if isinstance(unit.get("document_id"), str)
     }
-    tokenizer = AutoTokenizer.from_pretrained(
-        settings.embedding_model, local_files_only=True
-    )
+    tokenizer = AutoTokenizer.from_pretrained(settings.embedding_model)
 
     ids = Counter()
     by_document = defaultdict(list)

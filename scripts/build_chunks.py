@@ -213,9 +213,7 @@ def main():
                 raise ValueError(f"Unité vide à la ligne {line_number}")
             grouped[unit["document_id"]].append(unit)
 
-    tokenizer = AutoTokenizer.from_pretrained(
-        settings.embedding_model, local_files_only=True
-    )
+    tokenizer = AutoTokenizer.from_pretrained(settings.embedding_model)
     records = []
     for document_units in grouped.values():
         records.extend(build_document_chunks(document_units, tokenizer))
