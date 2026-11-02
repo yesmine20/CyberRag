@@ -1,5 +1,6 @@
 # Dependances directes - phases 0 a 6
 beautifulsoup4==4.15.0
+bm25s==0.3.16
 faiss-cpu==1.15.1
 langchain==1.4.1
 langchain-huggingface==1.2.2

@@ -1,0 +1,2258 @@
+{
+  "evaluation_name": "CyberRAG dense retrieval",
+  "created_at_utc": "2026-11-02T20:43:43.324098+00:00",
+  "embedding_model": "BAAI/bge-m3",
+  "index_type": "IndexFlatIP",
+  "retriever_type": "dense",
+  "fusion": null,
+  "evaluation_set": "C:\\PersonnelPro\\cyberag\\evaluation\\retrieval_golden_v3.jsonl",
+  "case_count": 25,
+  "cutoffs": [
+    1,
+    3,
+    5
+  ],
+  "metric_definitions": {
+    "recall@k": "Relevant expected chunks retrieved in top k / all expected relevant chunks",
+    "precision@k": "Relevant expected chunks retrieved in top k / k",
+    "mrr@k": "Reciprocal rank of the first relevant result within top k, else 0",
+    "ndcg@k": "Normalized discounted cumulative gain with binary relevance labels",
+    "hit_rate@k": "1 if at least one expected chunk appears in top k, otherwise 0"
+  },
+  "aggregate_metrics": {
+    "recall@1": 0.5266666666666666,
+    "precision@1": 0.68,
+    "mrr@1": 0.68,
+    "ndcg@1": 0.68,
+    "hit_rate@1": 0.68,
+    "recall@3": 0.6866666666666668,
+    "precision@3": 0.32,
+    "mrr@3": 0.7333333333333333,
+    "ndcg@3": 0.6694292787542583,
+    "hit_rate@3": 0.8,
+    "recall@5": 0.7466666666666667,
+    "precision@5": 0.20800000000000002,
+    "mrr@5": 0.7433333333333333,
+    "ndcg@5": 0.6972190659800975,
+    "hit_rate@5": 0.84
+  },
+  "cases": [
+    {
+      "case_id": "cve_log4shell_001",
+      "case_type": "explicit_cve_multisource",
+      "query": "For CVE-2021-44228 in Apache Log4j2, what is the vulnerability's impact, and what action does CISA KEV require?",
+      "expected_chunk_ids": [
+        "cisa_kev_CVE-2021-44228__content__chunk_0001",
+        "nvd_CVE-2021-44228__content__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "cisa_kev_CVE-2021-44228__content__chunk_0001",
+        "cisa_kev_CVE-2021-45046__content__chunk_0001",
+        "nvd_CVE-2021-45046__content__chunk_0001",
+        "nvd_CVE-2021-44228__content__chunk_0001",
+        "nvd_CVE-2021-22175__content__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "cisa_kev",
+        "cisa_kev",
+        "nvd_cve",
+        "nvd_cve",
+        "nvd_cve"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7755135297775269,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7394363880157471,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7175540924072266,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6905703544616699,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.672326385974884,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 0.5,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.6131471927654584,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.8772153153380493,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "attack_credential_stuffing_001",
+      "case_type": "explicit_attack_technique",
+      "query": "According to MITRE ATT&CK T1110.004, define credential stuffing and identify a mitigation documented by MITRE.",
+      "expected_chunk_ids": [
+        "mitre_t1110_004__description__chunk_0001",
+        "mitre_t1110_004__mitigations__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_004__description__chunk_0001",
+        "owasp_credential_stuffing__ip_mitigation_and_intelligence__chunk_0001",
+        "owasp_credential_stuffing__degradation__chunk_0001",
+        "owasp_credential_stuffing__introduction__chunk_0001",
+        "mitre_t1110_004__detection__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "owasp",
+        "owasp",
+        "owasp",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.6413460969924927,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6116844415664673,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6113488674163818,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5976287722587585,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5663204789161682,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 0.5,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.6131471927654584,
+        "hit_rate@3": 1.0,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.6131471927654584,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "behavior_password_spraying_001",
+      "case_type": "behavior_without_identifier",
+      "query": "An identity provider records failed sign-ins for many different accounts from one source, using the same common password and attempts spaced out to avoid lockouts. What behavior does this resemble, and what authentication evidence should an analyst inspect?",
+      "expected_chunk_ids": [
+        "mitre_t1110_003__description__chunk_0001",
+        "mitre_t1110_003__description__chunk_0002",
+        "mitre_t1110_003__detection__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_004__detection__chunk_0001",
+        "mitre_t1110_003__detection__chunk_0001",
+        "mitre_t1110_001__detection__chunk_0001",
+        "mitre_t1110_003__detection__chunk_0002",
+        "mitre_t1110__detection__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7033892869949341,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6974362730979919,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6783780455589294,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6643093824386597,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6643009185791016,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit_rate@1": 0.0,
+        "recall@3": 0.3333333333333333,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.2960819109658652,
+        "hit_rate@3": 1.0,
+        "recall@5": 0.3333333333333333,
+        "precision@5": 0.2,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.2960819109658652,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "cve_log4shell_action_001",
+      "case_type": "explicit_cve_single_source",
+      "query": "What remediation does CISA KEV require for CVE-2021-44228?",
+      "expected_chunk_ids": [
+        "cisa_kev_CVE-2021-44228__content__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "cisa_advisory__node_25714_CVE-2026-114595__intel__chunk_0002",
+        "cisa_advisory__node_25714_CVE-2026-114598__intel__chunk_0002",
+        "cisa_advisory__node_25714_CVE-2026-114597__intel__chunk_0002",
+        "cisa_advisory__node_25714_CVE-2026-114596__intel__chunk_0002",
+        "cisa_advisory__node_25693_CVE-2026-44414__intel__chunk_0006"
+      ],
+      "retrieved_sources": [
+        "cisa_advisory",
+        "cisa_advisory",
+        "cisa_advisory",
+        "cisa_advisory",
+        "cisa_advisory"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.6462095975875854,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6448186635971069,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6380554437637329,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6374341249465942,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6339187622070312,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit_rate@1": 0.0,
+        "recall@3": 0.0,
+        "precision@3": 0.0,
+        "mrr@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit_rate@3": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0,
+        "hit_rate@5": 0.0
+      }
+    },
+    {
+      "case_id": "cve_log4shell_technical_001",
+      "case_type": "explicit_cve_single_source",
+      "query": "Which Log4j2 versions are affected by CVE-2021-44228, and how can it lead to code execution?",
+      "expected_chunk_ids": [
+        "nvd_CVE-2021-44228__content__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "cisa_kev_CVE-2021-44228__content__chunk_0001",
+        "cisa_kev_CVE-2021-45046__content__chunk_0001",
+        "nvd_CVE-2021-45046__content__chunk_0001",
+        "nvd_CVE-2021-44228__content__chunk_0001",
+        "nvd_CVE-2021-1871__content__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "cisa_kev",
+        "cisa_kev",
+        "nvd_cve",
+        "nvd_cve",
+        "nvd_cve"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7765465974807739,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7361403703689575,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7316967248916626,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7303224802017212,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6299252510070801,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit_rate@1": 0.0,
+        "recall@3": 0.0,
+        "precision@3": 0.0,
+        "mrr@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit_rate@3": 0.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 0.25,
+        "ndcg@5": 0.43067655807339306,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "cve_openssh_privilege_escalation_001",
+      "case_type": "explicit_cve_single_source",
+      "query": "Summarize the impact of CVE-2021-41617 in OpenSSH.",
+      "expected_chunk_ids": [
+        "cisa_advisory__node_25703_CVE-2021-41617__intel__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "cisa_advisory__node_25703_CVE-2021-41617__intel__chunk_0001",
+        "nvd_CVE-2021-20016__content__chunk_0001",
+        "nvd_CVE-2021-38647__content__chunk_0001",
+        "nvd_CVE-2021-20021__content__chunk_0001",
+        "nvd_CVE-2021-35587__content__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "cisa_advisory",
+        "nvd_cve",
+        "nvd_cve",
+        "nvd_cve",
+        "nvd_cve"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.6950705647468567,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6693114042282104,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6455821394920349,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6436879634857178,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6386306285858154,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "attack_password_guessing_001",
+      "case_type": "explicit_attack_technique",
+      "query": "For MITRE ATT&CK T1110.001, what does password guessing mean and what controls can reduce it?",
+      "expected_chunk_ids": [
+        "mitre_t1110_001__description__chunk_0001",
+        "mitre_t1110_001__mitigations__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_001__description__chunk_0001",
+        "cisa_advisory__node_25715_CVE-2026-16437__intel__chunk_0001",
+        "cisa_advisory__node_25715_CVE-2026-16436__intel__chunk_0001",
+        "mitre_t1110_003__description__chunk_0001",
+        "mitre_t1110_001__description__chunk_0002"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "cisa_advisory",
+        "cisa_advisory",
+        "mitre_attack",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.5832477807998657,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5572689175605774,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5537505149841309,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5473632216453552,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5412978529930115,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 0.5,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.6131471927654584,
+        "hit_rate@3": 1.0,
+        "recall@5": 0.5,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.6131471927654584,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "attack_password_cracking_001",
+      "case_type": "explicit_attack_technique",
+      "query": "Explain MITRE ATT&CK T1110.002 and identify signs of offline password hash cracking.",
+      "expected_chunk_ids": [
+        "mitre_t1110_002__description__chunk_0001",
+        "mitre_t1110_002__detection__chunk_0001",
+        "mitre_t1110_002__detection__chunk_0002"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_002__detection__chunk_0002",
+        "mitre_t1110_002__description__chunk_0001",
+        "mitre_t1110_002__detection__chunk_0001",
+        "nvd_CVE-2020-11899__content__chunk_0001",
+        "nvd_CVE-2017-6862__content__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "nvd_cve",
+        "nvd_cve"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.5992480516433716,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5776777863502502,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5701675415039062,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5688252449035645,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5668631792068481,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.3333333333333333,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 1.0,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.6,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "behavior_password_guessing_001",
+      "case_type": "behavior_without_identifier",
+      "query": "According to MITRE ATT&CK, what technique describes repeated common-password attempts against one account, and what controls does MITRE list?",
+      "expected_chunk_ids": [
+        "mitre_t1110_001__description__chunk_0001",
+        "mitre_t1110_001__mitigations__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_004__detection__chunk_0001",
+        "mitre_t1110_003__detection__chunk_0001",
+        "cisa_kev_CVE-2026-23760__content__chunk_0001",
+        "nvd_CVE-2026-23760__content__chunk_0002",
+        "owasp_credential_stuffing__introduction__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "mitre_attack",
+        "cisa_kev",
+        "nvd_cve",
+        "owasp"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.6081058382987976,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6005860567092896,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.582969605922699,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5821400880813599,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5792711973190308,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit_rate@1": 0.0,
+        "recall@3": 0.0,
+        "precision@3": 0.0,
+        "mrr@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit_rate@3": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0,
+        "hit_rate@5": 0.0
+      }
+    },
+    {
+      "case_id": "behavior_password_cracking_001",
+      "case_type": "behavior_without_identifier",
+      "query": "After hashes are stolen, an intruder uses hashcat on an external machine to recover plaintext passwords. What technique is this, and what activity should defenders look for?",
+      "expected_chunk_ids": [
+        "mitre_t1110_002__description__chunk_0001",
+        "mitre_t1110_002__detection__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_002__description__chunk_0001",
+        "mitre_t1110_002__detection__chunk_0001",
+        "mitre_t1110_001__description__chunk_0001",
+        "mitre_t1110__description__chunk_0001",
+        "nvd_CVE-2025-32756__content__chunk_0002"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "nvd_cve"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.6788182854652405,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6312769651412964,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6010451316833496,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5805044174194336,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.563497006893158,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "behavior_credential_stuffing_detection_001",
+      "case_type": "behavior_without_identifier",
+      "query": "A service sees reused username and password pairs from unrelated breaches being tried across multiple accounts. Which behavior does this indicate, and what authentication evidence is useful?",
+      "expected_chunk_ids": [
+        "mitre_t1110_004__description__chunk_0001",
+        "mitre_t1110_004__detection__chunk_0001",
+        "owasp_credential_stuffing__introduction__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_004__detection__chunk_0001",
+        "owasp_credential_stuffing__notify_users_about_unusual_security_events__chunk_0001",
+        "mitre_t1110_003__detection__chunk_0001",
+        "mitre_t1110_001__detection__chunk_0001",
+        "mitre_t1110__detection__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "owasp",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7313001155853271,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6897354125976562,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6855807304382324,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6593087911605835,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.655833899974823,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.3333333333333333,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 0.3333333333333333,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.46927872602275644,
+        "hit_rate@3": 1.0,
+        "recall@5": 0.3333333333333333,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.46927872602275644,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "owasp_credential_stuffing_mfa_001",
+      "case_type": "defensive_guidance",
+      "query": "What does OWASP recommend as a strong defense against credential stuffing, and when might step-up authentication be used?",
+      "expected_chunk_ids": [
+        "owasp_credential_stuffing__multi_factor_authentication__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_004__description__chunk_0001",
+        "owasp_credential_stuffing__degradation__chunk_0001",
+        "owasp_credential_stuffing__multi_factor_authentication__chunk_0001",
+        "owasp_credential_stuffing__introduction__chunk_0001",
+        "mitre_t1110_004__detection__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "owasp",
+        "owasp",
+        "owasp",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.6901448965072632,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6770032644271851,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6465467810630798,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6397843360900879,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6377655863761902,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit_rate@1": 0.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 0.3333333333333333,
+        "ndcg@3": 0.5,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 0.3333333333333333,
+        "ndcg@5": 0.5,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "compare_password_attacks_001",
+      "case_type": "comparison_multisource",
+      "query": "Distinguish brute force, credential stuffing, and password spraying by how credentials are tested.",
+      "expected_chunk_ids": [
+        "owasp_credential_stuffing__introduction__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "owasp_credential_stuffing__introduction__chunk_0001",
+        "mitre_t1110_004__description__chunk_0001",
+        "owasp_credential_stuffing__degradation__chunk_0001",
+        "mitre_t1110__description__chunk_0001",
+        "mitre_t1110_003__description__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "owasp",
+        "mitre_attack",
+        "owasp",
+        "mitre_attack",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.8265622854232788,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7102768421173096,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7056642770767212,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6961666345596313,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6850915551185608,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "owasp_layered_defenses_001",
+      "case_type": "defensive_guidance_multisource",
+      "query": "If an organization cannot require MFA for every user, what layered defenses does OWASP suggest against credential stuffing and password spraying?",
+      "expected_chunk_ids": [
+        "owasp_credential_stuffing__alternative_defenses__chunk_0001",
+        "owasp_credential_stuffing__multi_factor_authentication__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "owasp_credential_stuffing__alternative_defenses__chunk_0001",
+        "owasp_credential_stuffing__multi_factor_authentication__chunk_0001",
+        "owasp_credential_stuffing__secondary_passwords_pins_and_security_questions__chunk_0001",
+        "owasp_credential_stuffing__introduction__chunk_0001",
+        "mitre_t1110_003__description__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "owasp",
+        "owasp",
+        "owasp",
+        "owasp",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7754058241844177,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7072471976280212,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6598209738731384,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6396692991256714,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6275728344917297,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.5,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.6666666666666666,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.4,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "password_spraying_detection_001",
+      "case_type": "detection_query",
+      "query": "Which Windows authentication event and pattern can indicate one password being attempted across many accounts?",
+      "expected_chunk_ids": [
+        "mitre_t1110_003__detection__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_003__detection__chunk_0001",
+        "mitre_t1110_004__detection__chunk_0001",
+        "mitre_t1110_001__detection__chunk_0001",
+        "mitre_t1110_001__description__chunk_0002",
+        "mitre_t1110__detection__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.6979673504829407,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6969504952430725,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6552159190177917,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6430987119674683,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.629793643951416,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "synthetic_cisa_cve_2025_21863_multifield",
+      "case_type": "explicit_cve_multifield",
+      "query": "Pour CVE-2025-21863, quel est le score CVSS 3.1 et quelle mesure CISA recommande-t-elle pour les CPU SIMATIC S7-1500 affectés à partir de V3.1.7 ?",
+      "expected_chunk_ids": [
+        "cisa_advisory__node_25703_CVE-2025-21863__intel__chunk_0002"
+      ],
+      "retrieved_chunk_ids": [
+        "cisa_advisory__node_25703_CVE-2025-21863__intel__chunk_0002",
+        "cisa_advisory__node_25703_CVE-2025-21655__intel__chunk_0003",
+        "cisa_advisory__node_25703_CVE-2025-21645__intel__chunk_0003",
+        "cisa_advisory__node_25703_CVE-2025-21853__intel__chunk_0003",
+        "cisa_advisory__node_25703_CVE-2025-71085__intel__chunk_0005"
+      ],
+      "retrieved_sources": [
+        "cisa_advisory",
+        "cisa_advisory",
+        "cisa_advisory",
+        "cisa_advisory",
+        "cisa_advisory"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.8087137937545776,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7973752021789551,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.79448002576828,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7934409379959106,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7933942079544067,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "synthetic_cisa_kev_cve_2025_27920_action",
+      "case_type": "explicit_cve_remediation",
+      "query": "For CVE-2025-27920, what actions does CISA require for Srimax Output Messenger?",
+      "expected_chunk_ids": [
+        "cisa_kev_CVE-2025-27920__content__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "cisa_kev_CVE-2025-27920__content__chunk_0001",
+        "nvd_CVE-2025-1316__content__chunk_0001",
+        "nvd_CVE-2025-27920__content__chunk_0001",
+        "cisa_advisory__node_25703_CVE-2025-68261__intel__chunk_0004",
+        "cisa_advisory__node_25703_CVE-2025-68798__intel__chunk_0003"
+      ],
+      "retrieved_sources": [
+        "cisa_kev",
+        "nvd_cve",
+        "nvd_cve",
+        "cisa_advisory",
+        "cisa_advisory"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7494686841964722,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6235204935073853,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6149464845657349,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5978263020515442,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5969002842903137,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "synthetic_attack_t1110_003_saas_detection",
+      "case_type": "detection_query",
+      "query": "What log source in MITRE ATT&CK detects SaaS authentication failures across many accounts using the same password or login signature?",
+      "expected_chunk_ids": [
+        "mitre_t1110_003__detection__chunk_0002"
+      ],
+      "retrieved_chunk_ids": [
+        "mitre_t1110_003__detection__chunk_0001",
+        "mitre_t1110_003__detection__chunk_0002",
+        "mitre_t1110_001__detection__chunk_0001",
+        "mitre_t1110_004__detection__chunk_0001",
+        "mitre_t1110__detection__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.6710498332977295,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6645606756210327,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6508091688156128,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6451561450958252,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6435223817825317,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit_rate@1": 0.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.6309297535714575,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "synthetic_owasp_credential_stuffing_ip_defense",
+      "case_type": "defensive_guidance",
+      "query": "Why should blocking IP addresses not be the only defense against credential stuffing?",
+      "expected_chunk_ids": [
+        "owasp_credential_stuffing__ip_mitigation_and_intelligence__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "owasp_credential_stuffing__ip_mitigation_and_intelligence__chunk_0001",
+        "owasp_credential_stuffing__ip_mitigation_and_intelligence__chunk_0002",
+        "owasp_credential_stuffing__degradation__chunk_0001",
+        "mitre_t1110_004__description__chunk_0001",
+        "owasp_credential_stuffing__alternative_defenses__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "owasp",
+        "owasp",
+        "owasp",
+        "mitre_attack",
+        "owasp"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7565986514091492,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6763588786125183,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6591182351112366,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6533252000808716,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6440683603286743,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "synthetic_cisa_kev_cve_2023_42824_due_date",
+      "case_type": "explicit_cve_due_date",
+      "query": "According to the CISA KEV entry, what due date was assigned to CVE-2023-42824?",
+      "expected_chunk_ids": [
+        "cisa_kev_CVE-2023-42824__content__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "cisa_kev_CVE-2023-20273__content__chunk_0001",
+        "cisa_kev_CVE-2025-20362__content__chunk_0001",
+        "cisa_kev_CVE-2023-34362__content__chunk_0001",
+        "cisa_advisory__node_25703_CVE-2024-53170__intel__chunk_0005",
+        "cisa_kev_CVE-2025-20333__content__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "cisa_kev",
+        "cisa_kev",
+        "cisa_kev",
+        "cisa_advisory",
+        "cisa_kev"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.6136296391487122,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6097671985626221,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6081829071044922,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.605247974395752,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6045935153961182,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit_rate@1": 0.0,
+        "recall@3": 0.0,
+        "precision@3": 0.0,
+        "mrr@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit_rate@3": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0,
+        "hit_rate@5": 0.0
+      }
+    },
+    {
+      "case_id": "synthetic_nvd_cve_2019_0193_solr_config",
+      "case_type": "explicit_cve_configuration",
+      "query": "Pour CVE-2019-0193, quelle propriété Java système doit être définie sur true pour autoriser le paramètre \"dataConfig\" dans Apache Solr depuis la version 8.2.0 ?",
+      "expected_chunk_ids": [
+        "nvd_CVE-2019-0193__content__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "nvd_CVE-2019-0193__content__chunk_0001",
+        "nvd_CVE-2019-17558__content__chunk_0001",
+        "cisa_kev_CVE-2019-0193__content__chunk_0001",
+        "nvd_CVE-2018-1273__content__chunk_0001",
+        "nvd_CVE-2020-10221__content__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "nvd_cve",
+        "nvd_cve",
+        "cisa_kev",
+        "nvd_cve",
+        "nvd_cve"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7280892729759216,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.628955602645874,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.627396821975708,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5863961577415466,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.5813876390457153,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "synthetic_owasp_auth_failure_signals",
+      "case_type": "logging_detection_guidance",
+      "query": "Which authentication-failure patterns should be monitored as early indicators of brute-force, credential-stuffing, or password-spraying?",
+      "expected_chunk_ids": [
+        "owasp_logging__which_events_to_log__chunk_0002"
+      ],
+      "retrieved_chunk_ids": [
+        "owasp_credential_stuffing__introduction__chunk_0001",
+        "mitre_t1110_004__detection__chunk_0001",
+        "mitre_t1110_004__description__chunk_0001",
+        "mitre_t1110__detection__chunk_0001",
+        "mitre_t1110_003__description__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "owasp",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack",
+        "mitre_attack"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7204092741012573,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.664667546749115,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6565034985542297,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6335839033126831,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.628327488899231,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "mrr@1": 0.0,
+        "ndcg@1": 0.0,
+        "hit_rate@1": 0.0,
+        "recall@3": 0.0,
+        "precision@3": 0.0,
+        "mrr@3": 0.0,
+        "ndcg@3": 0.0,
+        "hit_rate@3": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0,
+        "hit_rate@5": 0.0
+      }
+    },
+    {
+      "case_id": "synthetic_cisa_cve_2025_71086_fix_status",
+      "case_type": "explicit_cve_remediation_status",
+      "query": "For CVE-2025-71086, is a fix available for the listed SIMATIC S7-1500 CPU versions >= V3.1.7?",
+      "expected_chunk_ids": [
+        "cisa_advisory__node_25703_CVE-2025-71086__intel__chunk_0005"
+      ],
+      "retrieved_chunk_ids": [
+        "cisa_advisory__node_25703_CVE-2025-71086__intel__chunk_0005",
+        "cisa_advisory__node_25703_CVE-2025-71186__intel__chunk_0004",
+        "cisa_advisory__node_25703_CVE-2025-71098__intel__chunk_0006",
+        "cisa_advisory__node_25703_CVE-2025-71095__intel__chunk_0006",
+        "cisa_advisory__node_25703_CVE-2025-71097__intel__chunk_0005"
+      ],
+      "retrieved_sources": [
+        "cisa_advisory",
+        "cisa_advisory",
+        "cisa_advisory",
+        "cisa_advisory",
+        "cisa_advisory"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7808191180229187,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7792065143585205,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7765207290649414,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7745909094810486,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.7741386294364929,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "synthetic_nvd_cve_2024_7694_upload_impact",
+      "case_type": "explicit_cve_vulnerability_impact",
+      "query": "What file-upload flaw in ThreatSonar Anti-Ransomware (CVE-2024-7694) can let an administrator execute system commands on the server?",
+      "expected_chunk_ids": [
+        "nvd_CVE-2024-7694__content__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "nvd_CVE-2024-7694__content__chunk_0001",
+        "cisa_kev_CVE-2024-7694__content__chunk_0001",
+        "cisa_kev_CVE-2024-3400__content__chunk_0001",
+        "cisa_kev_CVE-2024-9474__content__chunk_0001",
+        "cisa_kev_CVE-2024-39717__content__chunk_0001"
+      ],
+      "retrieved_sources": [
+        "nvd_cve",
+        "cisa_kev",
+        "cisa_kev",
+        "cisa_kev",
+        "cisa_kev"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7450648546218872,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6910964250564575,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.645063042640686,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6304444670677185,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6294646263122559,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    },
+    {
+      "case_id": "synthetic_owasp_application_logging_use_cases",
+      "case_type": "application_logging_use_case",
+      "query": "Besides security incidents, what other events can application logs record, such as audit and compliance activity?",
+      "expected_chunk_ids": [
+        "owasp_logging__security_use_cases__chunk_0001"
+      ],
+      "retrieved_chunk_ids": [
+        "owasp_logging__security_use_cases__chunk_0001",
+        "owasp_logging__event_attributes__chunk_0002",
+        "owasp_logging__event_attributes__chunk_0001",
+        "owasp_logging__event_attributes__chunk_0003",
+        "owasp_logging__which_events_to_log__chunk_0003"
+      ],
+      "retrieved_sources": [
+        "owasp",
+        "owasp",
+        "owasp",
+        "owasp",
+        "owasp"
+      ],
+      "retrieved_scores": [
+        {
+          "dense": 0.7507762908935547,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6761660575866699,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6501181125640869,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6464077234268188,
+          "bm25": null,
+          "rrf": null
+        },
+        {
+          "dense": 0.6435399055480957,
+          "bm25": null,
+          "rrf": null
+        }
+      ],
+      "retrieval_channels": [
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        },
+        {
+          "dense_rank": null,
+          "bm25_rank": null
+        }
+      ],
+      "metrics": {
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "mrr@1": 1.0,
+        "ndcg@1": 1.0,
+        "hit_rate@1": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.3333333333333333,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "hit_rate@3": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "hit_rate@5": 1.0
+      }
+    }
+  ],
+  "limitations": [
+    "The v3 set has 25 source-grounded cases, including locally generated and source-checked questions; it is exploratory and not statistically representative.",
+    "Precision metrics may be underestimated if relevant results are missing from the expected_chunk_ids labels.",
+    "This evaluates retrieval only; it does not evaluate LLM-generated answers."
+  ]
+}
