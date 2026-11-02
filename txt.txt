@@ -1,1 +1,0 @@
-Un assistant qui aide un analyste à comprendre une alerte de sécurité, en citant des sources vérifiables et en avouant ce qu’il ne sait pas.
