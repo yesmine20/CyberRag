@@ -12,6 +12,7 @@ from datetime import date
 import requests
 
 from src.config import ROOT
+from src.text_processing import normalize_text
 
 STIX_URL = 'https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json'
 RAW_PATH = ROOT / 'data' / 'raw' / 'enterprise-attack.json'
@@ -38,9 +39,7 @@ def download_bundle():
 def clean(text):
     text = CITATION.sub('', text)          # retire (Citation: ...)
     text = MD_LINK.sub(r'\1', text)        # [texte](url) -> texte
-    text = text.replace('<code>', '').replace('</code>', '')
-    text = re.sub(r'[ \t]+', ' ', text)
-    return text.strip()
+    return normalize_text(text)
 
 
 def active(obj):

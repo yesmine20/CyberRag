@@ -12,6 +12,21 @@ class SourceDocument(BaseModel):
     text: str
     retrieved: str = ""   # optional fields have defaults
     version: str = ""
+    section: str = ""
+    content_kind: str = "prose"
+    source_record_id: str = ""
+    data_category: str = ""
+    cve_id: str = ""
+    attack_id: str = ""
+    vendor: str = ""
+    product: str = ""
+    date_added: str = ""
+    due_date: str = ""
+    known_ransomware_campaign_use: str = ""
+    published_at: str = ""
+    modified_at: str = ""
+    vulnerability_status: str = ""
+    cvss_summary: str = ""
 
 
 def load_documents(path: Path) -> list[SourceDocument]:

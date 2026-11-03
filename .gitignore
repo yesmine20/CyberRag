@@ -3,3 +3,7 @@
 __pycache__/
 artifacts/*
 !artifacts/.gitkeep
+# Données et fichiers générés localement
+data/
+/evaluation
+docs/
