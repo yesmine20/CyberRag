@@ -1,1 +1,24 @@
 Un assistant qui aide un analyste à comprendre une alerte de sécurité, en citant des sources vérifiables et en avouant ce qu’il ne sait pas.
+https://ianas.fr/blog/2026/04/22/optimiser-rag-techniques/#technique-2-multi-query-rag-fusion
+https://ianas.fr/blog/2026/05/29/dataset-evaluation-rag-questions-synthetiques/
+https://ianas.fr/blog/2026/04/01/rag-hybride-bm25-vectoriel/
+https://ianas.fr/rag/#travaillons-ensemble-sur-ton-projet-rag
+https://codelabs.developers.google.com/codelabs/production-ready-ai-with-gc/8-advanced-rag-methods/advanced-rag-methods?hl=fr#7
+https://www.ibm.com/fr-fr/think/topics/rag-techniques
+https://docs.langchain.com/oss/python/integrations/embeddings
+https://chatgpt.com/c/6ae7a1ec-2348-83ea-a14a-67a386bc11c1
+https://chatgpt.com/c/6ae3c686-2c50-83ea-9c2c-b3545bce37a9
+https://chatgpt.com/c/6ae8780c-2ebc-83e9-889f-108a81b8c51e
+https://faiss.ai/
+https://www.linkedin.com/pulse/langchain-your-guide-building-reliable-rag-2026-pavan-belagatti-4ywsc/
+https://www.stephane-robert.info/docs/developper/programmation/python/faiss/
+https://huggingface.co/BAAI/bge-small-en?library=transformers&utm_source=chatgpt.com
+https://medium.com/data-science-collective/from-data-to-dialogue-development-of-a-retrieval-augmented-generation-rag-chatbot-for-fitness-b9fbaf818ace
+https://www.ibm.com/fr-fr/think/architectures/rag-cookbook/embedding
+https://www.caisconf.org/program/2026/papers/retrieval-augmented-llms-for-security-incident-analysis/
+https://arxiv.org/html/2603.18196v3
+https://chatgpt.com/c/6ad1ce40-5428-83e9-8ee1-3de2ebea230e
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-embedding-models?hl=fr
+https://chatgpt.com/c/6ae26a6d-91b4-83ea-8035-bb22da3a8c65
+https://reference.langchain.com/python/langchain/agents/factory/create_agent
+https://chatgpt.com/c/6adfe73b-638c-83ea-9d97-516896ea905f

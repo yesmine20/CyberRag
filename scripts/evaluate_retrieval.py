@@ -117,9 +117,13 @@ def evaluate(
     retriever_type: str = "dense",
     candidate_k: int = 50,
 ) -> dict[str, Any]:
-    """Run a fixed evaluation set through the dense or hybrid retriever."""
+    """Run one fixed evaluation set through dense, lexical, or hybrid retrieval."""
     if retriever_type == "dense":
         retriever = create_retriever(top_k=max(cutoffs))
+    elif retriever_type == "bm25":
+        from src.rag import create_bm25_retriever
+
+        retriever = create_bm25_retriever(top_k=max(cutoffs))
     elif retriever_type == "hybrid":
         from src.rag import create_hybrid_retriever
 
@@ -155,7 +159,7 @@ def evaluate(
                 {
                     "dense": document.metadata.get("similarity_score", document.metadata.get("dense_score")),
                     "bm25": document.metadata.get("bm25_score"),
-                    "rrf": document.metadata.get("rrf_score"),
+                    "fusion_rank": document.metadata.get("fusion_rank"),
                 }
                 for document in documents
             ],
@@ -178,10 +182,17 @@ def evaluate(
     return {
         "evaluation_name": f"CyberRAG {retriever_type} retrieval",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "embedding_model": settings.embedding_model,
-        "index_type": "IndexFlatIP + BM25S" if retriever_type == "hybrid" else "IndexFlatIP",
+        "embedding_model": settings.embedding_model if retriever_type != "bm25" else None,
+        "index_type": {
+            "dense": "IndexFlatIP",
+            "bm25": "BM25S",
+            "hybrid": "IndexFlatIP + BM25S",
+        }[retriever_type],
         "retriever_type": retriever_type,
-        "fusion": ({"method": "reciprocal_rank_fusion", "constant": 60,
+        "fusion": ({"method": "langchain_ensemble_retriever_rrf",
+                     "package": "langchain-classic",
+                     "weights": [0.5, 0.5],
+                     "constant": 60,
                      "candidate_k": max(candidate_k, max(cutoffs))}
                     if retriever_type == "hybrid" else None),
         "evaluation_set": str(DEFAULT_EVALUATION_PATH.relative_to(ROOT)),
@@ -206,7 +217,10 @@ def evaluate(
 
 def print_report(report: dict[str, Any]) -> None:
     print(f"=== ÉVALUATION DU RETRIEVER {report['retriever_type'].upper()} ===")
-    print(f"Modèle : {report['embedding_model']}")
+    if report["embedding_model"]:
+        print(f"Modèle dense : {report['embedding_model']}")
+    if report["retriever_type"] in {"bm25", "hybrid"}:
+        print("Recherche lexicale : BM25S (Lucene)")
     print(f"Cas évalués : {report['case_count']}")
     for case in report["cases"]:
         print(f"\n[{case['case_id']}] ({case['case_type']})")
@@ -222,7 +236,7 @@ def print_report(report: dict[str, Any]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Évalue le retriever dense ou hybride CyberRAG sur le jeu de référence JSONL."
+        description="Évalue les retrievers dense, lexical BM25 ou hybride CyberRAG sur le jeu JSONL."
     )
     parser.add_argument(
         "--evaluation-file",
@@ -243,9 +257,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--retriever",
-        choices=("dense", "hybrid"),
+        choices=("dense", "bm25", "hybrid"),
         default="dense",
-        help="dense = BGE/FAISS; hybrid = BGE/FAISS + BM25 avec fusion RRF",
+        help="dense = BGE/FAISS; bm25 = lexical seul; hybrid = dense + BM25 fusionnés par LangChain RRF",
     )
     parser.add_argument(
         "--candidate-k",

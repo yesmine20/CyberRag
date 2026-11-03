@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -18,11 +19,9 @@ MANIFEST_PATH = INDEX_DIR / "manifest.json"
 TOKENIZER_PATTERN = r"(?i)cve-\d{4}-\d+|t\d{4}(?:\.\d{3})?|[a-z0-9]+(?:[._/-][a-z0-9]+)*"
 
 
-def _tokenizer() -> Any:
-    # Keep identifiers such as CVE-2021-44228 and T1110.003 as single terms.
-    from bm25s.tokenization import Tokenizer
-
-    return Tokenizer(stemmer=None, stopwords=[], splitter=TOKENIZER_PATTERN)
+def tokenize_text(text: str) -> list[str]:
+    """Tokenize one input independently while preserving CVE and ATT&CK IDs."""
+    return re.findall(TOKENIZER_PATTERN, text.lower())
 
 
 def _load_chunks() -> list[dict[str, Any]]:
@@ -63,8 +62,9 @@ def build_bm25_index() -> None:
 
     rows = _load_chunks()
     texts = [row["text"] for row in rows]
-    tokenizer = _tokenizer()
-    tokenized = tokenizer.tokenize(texts)
+    # BM25S builds its vocabulary from string tokens. Tokenization is stateless:
+    # each chunk uses the same regex independently.
+    tokenized = [tokenize_text(text) for text in texts]
 
     # Lucene BM25 defaults: k1=1.2, b=0.75. Keep explicit for reproducibility.
     index = bm25s.BM25(method="lucene", k1=1.2, b=0.75)
@@ -72,8 +72,6 @@ def build_bm25_index() -> None:
 
     INDEX_DIR.mkdir(parents=True, exist_ok=True)
     index.save(str(INDEX_DIR))
-    tokenizer.save_vocab(save_dir=str(INDEX_DIR))
-    tokenizer.save_stopwords(save_dir=str(INDEX_DIR))
     with METADATA_PATH.open("w", encoding="utf-8", newline="\n") as output:
         for row in rows:
             output.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -94,7 +92,7 @@ def build_bm25_index() -> None:
     print(f"Chunks indexés : {len(rows)} | Modèle : Lucene BM25 | k1=1.2 | b=0.75")
 
 
-def load_bm25_index() -> tuple[Any, Any, list[dict[str, Any]]]:
+def load_bm25_index() -> tuple[Any, list[dict[str, Any]]]:
     import bm25s
 
     for path in (INDEX_DIR, METADATA_PATH, MANIFEST_PATH):
@@ -123,8 +121,5 @@ def load_bm25_index() -> tuple[Any, Any, list[dict[str, Any]]]:
     if [row.get("chunk_id") for row in rows] != [row.get("chunk_id") for row in _load_chunks()]:
         raise ValueError("Ordre des chunks BM25 différent de chunks.jsonl; reconstruisez l'index")
 
-    tokenizer = _tokenizer()
-    tokenizer.load_vocab(str(INDEX_DIR))
-    tokenizer.load_stopwords(str(INDEX_DIR))
     index = bm25s.BM25.load(str(INDEX_DIR), mmap=True)
-    return index, tokenizer, rows
+    return index, rows
