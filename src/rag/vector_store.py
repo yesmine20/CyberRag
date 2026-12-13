@@ -3,20 +3,32 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import faiss
-from langchain_core.documents import Document
-
 from src.config import settings
+
+from langchain_core.documents import Document
 
 
 INDEX_DIR = settings.artifacts_dir / "cti_faiss"
 INDEX_PATH = INDEX_DIR / "index.faiss"
 METADATA_PATH = INDEX_DIR / "metadata.jsonl"
 MANIFEST_PATH = INDEX_DIR / "manifest.json"
+
+
+def _load_faiss_module() -> Any:
+    """Import FAISS only when the native index is actually opened."""
+    try:
+        import faiss
+    except ImportError as exc:
+        raise RuntimeError(
+            "FAISS est nécessaire pour charger l'index vectoriel. "
+            "Vérifiez l'installation de faiss-cpu et ses dépendances natives."
+        ) from exc
+    return faiss
 
 
 @dataclass(frozen=True)
@@ -99,8 +111,9 @@ def load_faiss_index() -> LoadedFaissIndex:
     if manifest.get("index_type") != "IndexFlatIP":
         raise ValueError(f"Type d'index non pris en charge : {manifest.get('index_type')!r}")
 
-    index = faiss.read_index(str(INDEX_PATH))
-    if index.metric_type != faiss.METRIC_INNER_PRODUCT:
+    faiss_module = _load_faiss_module()
+    index = faiss_module.read_index(str(INDEX_PATH))
+    if index.metric_type != faiss_module.METRIC_INNER_PRODUCT:
         raise ValueError("L'index FAISS doit utiliser le produit scalaire (IndexFlatIP)")
     if index.d != manifest.get("dimension"):
         raise ValueError(

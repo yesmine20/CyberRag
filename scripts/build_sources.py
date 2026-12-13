@@ -36,6 +36,14 @@ def extract_record_metadata(meta, heading, text, path):
         "content_kind": "prose",
         "source_record_id": path.stem,
     }
+    for key in (
+        "vendor", "product", "component", "affected_versions",
+        "remediation_scope", "scope_label", "cwe_id", "cwe_attribution",
+        "fixed_version",
+    ):
+        value = meta.get(key, "").strip()
+        if value:
+            record_meta[key] = value
     source_type = meta.get("source_type", "")
     if source_type in {"cisa_kev", "nvd_cve"}:
         cve = re.search(r"\bCVE-\d{4}-\d{4,}\b", text, re.I)
@@ -55,16 +63,24 @@ def extract_record_metadata(meta, heading, text, path):
         if scores:
             record_meta["cvss_summary"] = scores.group(1).strip()
         record_meta["data_category"] = "known_exploited_vulnerability" if source_type == "cisa_kev" else "vulnerability_record"
-    elif source_type == "cisa_advisory":
+    elif source_type in {"cisa_advisory", "upstream_release"}:
         published = re.search(r"(?m)^Published:\s*(.+)$", text)
         if published:
             record_meta["published_at"] = published.group(1).strip()
         cve = re.search(r"(?m)^CVE:\s*(CVE-\d{4}-\d{4,})\b", text, re.I)
         if cve:
             record_meta["cve_id"] = cve.group(1).upper()
-            record_meta["data_category"] = "advisory_vulnerability"
+            record_meta["data_category"] = (
+                "advisory_vulnerability"
+                if source_type == "cisa_advisory"
+                else "upstream_security_fix"
+            )
         else:
-            record_meta["data_category"] = "threat_advisory"
+            record_meta["data_category"] = (
+                "threat_advisory"
+                if source_type == "cisa_advisory"
+                else "upstream_release_notes"
+            )
     elif source_type == "mitre_attack":
         technique = re.search(r"\bT\d{4}(?:\.\d{3})?\b", path.stem.upper())
         if technique:
@@ -72,6 +88,23 @@ def extract_record_metadata(meta, heading, text, path):
         record_meta["data_category"] = "attack_technique_reference"
     elif source_type == "owasp":
         record_meta["data_category"] = "application_security_guidance"
+
+    raw_vendors = meta.get("vendors")
+    if raw_vendors is not None:
+        try:
+            vendors = json.loads(raw_vendors)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Métadonnée vendors invalide dans {path}: JSON attendu") from exc
+        if not isinstance(vendors, list) or any(not isinstance(vendor, str) for vendor in vendors):
+            raise ValueError(f"Métadonnée vendors invalide dans {path}: une liste de chaînes est attendue")
+        vendors = list(dict.fromkeys(vendor for vendor in vendors if vendor.strip()))
+        record_meta["vendors"] = vendors
+        record_meta["vendor"] = vendors[0] if len(vendors) == 1 else ""
+    else:
+        vendor = record_meta.get("vendor", "")
+        record_meta["vendor"] = vendor
+        record_meta["vendors"] = [vendor] if vendor else []
+
     return record_meta
 
 

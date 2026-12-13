@@ -1,17 +1,2 @@
-# Dependances directes - phases 0 a 6
-beautifulsoup4==4.15.0
-bm25s==0.3.16
-faiss-cpu==1.15.1
-langchain==1.4.1
-langchain-classic==1.0.8
-langchain-huggingface==1.2.2
-numpy==2.5.4
-pandas==3.0.6
-pydantic==2.14.0
-pypdf==6.20.0
-pdfplumber==0.11.10
-pytest==9.1.1
-python-dotenv==1.2.4
-requests==2.34.2
-sentence-transformers==6.1.0
-streamlit==1.65.0
+-r requirements-runtime.txt
+-r requirements-test.txt

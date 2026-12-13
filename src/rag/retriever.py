@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from typing import Any
 
 import numpy as np
@@ -23,6 +24,7 @@ class FaissCTIRetriever(BaseRetriever):
     documents_by_vector_id: dict[int, Any] = Field(exclude=True)
     embeddings: Any = Field(exclude=True)
     top_k: int = 3
+    initialization_timings_ms: dict[str, float] = Field(default_factory=dict)
 
     def _get_relevant_documents(
         self,
@@ -31,10 +33,19 @@ class FaissCTIRetriever(BaseRetriever):
         run_manager: CallbackManagerForRetrieverRun,
     ) -> list[Any]:
         del run_manager  # Required LangChain hook; no callback-specific logic here.
-        if not query.strip():
-            return []
+        documents, _ = self.search_with_timings(query)
+        return documents
 
+    def search_with_timings(
+        self, query: str
+    ) -> tuple[list[Any], dict[str, float]]:
+        timings: dict[str, float] = {}
+        if not query.strip():
+            return [], timings
+
+        started = time.perf_counter()
         vector = np.asarray(self.embeddings.embed_query(query), dtype=np.float32)
+        timings["query_embedding_ms"] = (time.perf_counter() - started) * 1000
         if vector.ndim != 1:
             raise ValueError(f"Embedding de requête invalide : shape={vector.shape}")
         if vector.shape[0] != self.index.d:
@@ -48,6 +59,7 @@ class FaissCTIRetriever(BaseRetriever):
         if not np.isclose(norm, 1.0, atol=1e-3):
             raise ValueError(f"L'embedding de la requête n'est pas normalisé (norme={norm})")
 
+        started = time.perf_counter()
         scores, vector_ids = self.index.search(vector.reshape(1, -1), self.top_k)
         results = []
         for score, vector_id in zip(scores[0], vector_ids[0]):
@@ -59,7 +71,8 @@ class FaissCTIRetriever(BaseRetriever):
             result = document.model_copy(deep=True)
             result.metadata["similarity_score"] = float(score)
             results.append(result)
-        return results
+        timings["faiss_search_and_mapping_ms"] = (time.perf_counter() - started) * 1000
+        return results, timings
 
 
 def create_retriever(top_k: int | None = None) -> FaissCTIRetriever:
@@ -68,12 +81,22 @@ def create_retriever(top_k: int | None = None) -> FaissCTIRetriever:
     if selected_top_k < 1:
         raise ValueError("top_k doit être supérieur ou égal à 1")
 
+    started = time.perf_counter()
     loaded = load_faiss_index()
+    index_load_ms = (time.perf_counter() - started) * 1000
+    started = time.perf_counter()
     embeddings = create_embeddings()
+    embedding_init_ms = (time.perf_counter() - started) * 1000
 
-    return FaissCTIRetriever(
-        index=loaded.index,
-        documents_by_vector_id=loaded.documents_by_vector_id,
-        embeddings=embeddings,
-        top_k=selected_top_k,
-    )
+    return FaissCTIRetriever.model_validate(
+    {
+        "index": loaded.index,
+        "documents_by_vector_id": loaded.documents_by_vector_id,
+        "embeddings": embeddings,
+        "top_k": selected_top_k,
+        "initialization_timings_ms": {
+            "faiss_index_and_metadata_load_ms": index_load_ms,
+            "embedding_model_initialization_ms": embedding_init_ms,
+        },
+    }
+)

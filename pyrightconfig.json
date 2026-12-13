@@ -1,0 +1,19 @@
+{
+  "include": [
+    "src",
+    "scripts",
+    "tests",
+    "app.py"
+  ],
+  "exclude": [
+    ".venv",
+    ".pytest_cache",
+    "artifacts",
+    "data"
+  ],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.13",
+  "reportMissingImports": "warning",
+  "reportMissingTypeStubs": false
+}

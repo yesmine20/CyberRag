@@ -6,9 +6,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
-from transformers import AutoTokenizer
-
 from src.config import settings
+
+from transformers import AutoTokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIT_PATH = ROOT / "data" / "knowledge_base" / "units.jsonl"

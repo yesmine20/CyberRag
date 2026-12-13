@@ -3,6 +3,7 @@
 import json
 import argparse
 import html
+import logging
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -23,15 +24,24 @@ ADVISORY_LIMIT = 25
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; CyberAG-CTI/0.1)"}
 
 
-def write_record(document_id, title, url, source_type, version, text):
+def write_record(
+    document_id, title, url, source_type, version, text, *,
+    section="Intel", metadata=None,
+):
     """Write one curated document using the existing build_sources format."""
     safe_id = re.sub(r"[^a-zA-Z0-9_-]+", "_", document_id)
     path = CURATED / f"{safe_id}.md"
-    content = "\n".join([
+    fields = [
         f"title: {title}", f"source_url: {url}",
         f"source_type: {source_type}", f"retrieved: {date.today().isoformat()}",
-        f"version: {version}", "---", "## Intel", text.strip(), "",
-    ])
+        f"version: {version}",
+    ]
+    fields.extend(
+        f"{key}: {json.dumps(value, ensure_ascii=False) if isinstance(value, list) else value}"
+        for key, value in (metadata or {}).items()
+        if value is not None and str(value).strip()
+    )
+    content = "\n".join([*fields, "---", f"## {section}", text.strip(), ""])
     path.write_text(content, encoding="utf-8")
 
 
@@ -195,6 +205,26 @@ def index_csaf_products(product_tree):
     return products
 
 
+def index_csaf_product_vendors(product_tree):
+    """Map affected product IDs to the supplier branch that contains them."""
+    vendors_by_product = {}
+
+    def visit(branches, supplier=""):
+        for branch in branches or []:
+            category = branch.get("category", "").casefold()
+            name = branch.get("name", "").strip()
+            current_supplier = name if category == "vendor" and name else supplier
+            product = branch.get("product")
+            if isinstance(product, dict) and product.get("product_id") and current_supplier:
+                suppliers = vendors_by_product.setdefault(product["product_id"], [])
+                if current_supplier not in suppliers:
+                    suppliers.append(current_supplier)
+            visit(branch.get("branches", []), current_supplier)
+
+    visit(product_tree.get("branches", []))
+    return vendors_by_product
+
+
 def format_csaf_advisory(data):
     """Render CSAF as one advisory summary plus one record per CVE."""
     document = data.get("document", {})
@@ -204,6 +234,7 @@ def format_csaf_advisory(data):
 
     product_tree = data.get("product_tree") or {}
     product_names = index_csaf_products(product_tree)
+    product_vendors = index_csaf_product_vendors(product_tree)
 
     def names_for(product_ids):
         return [product_names.get(product_id, product_id) for product_id in product_ids or []]
@@ -231,6 +262,11 @@ def format_csaf_advisory(data):
         )
 
     vulnerability_records = []
+    advisory_id = (
+        document.get("tracking", {}).get("id")
+        or document.get("title")
+        or "avis CSAF sans identifiant"
+    )
     for vulnerability in vulnerabilities:
         cve = vulnerability.get("cve", "CVE non précisée")
         block = [f"CVE: {cve}"]
@@ -246,7 +282,25 @@ def format_csaf_advisory(data):
                     block.append(f"{title}: {text}")
 
         statuses = vulnerability.get("product_status", {})
-        affected = names_for(statuses.get("known_affected", []))
+        affected_product_ids = statuses.get("known_affected", [])
+        affected = names_for(affected_product_ids)
+        unresolved_product_ids = list(dict.fromkeys(
+            product_id
+            for product_id in affected_product_ids or []
+            if product_id not in product_names
+        ))
+        if unresolved_product_ids:
+            logging.getLogger(__name__).warning(
+                "CSAF advisory %s: known_affected product IDs absent from product_tree: %s",
+                advisory_id,
+                unresolved_product_ids,
+            )
+        vendors = list(dict.fromkeys(
+            supplier
+            for product_id in affected_product_ids or []
+            for supplier in product_vendors.get(product_id, [])
+        ))
+        vendor = vendors[0] if len(vendors) == 1 and not unresolved_product_ids else ""
         if affected:
             block.append("Known affected products/versions:\n- " + "\n- ".join(affected))
 
@@ -283,9 +337,33 @@ def format_csaf_advisory(data):
         if remediations:
             block.append("Remediations:\n" + "\n".join(remediations))
 
+        description = " ".join(
+            note.get("text", "") for note in vulnerability.get("notes", [])
+        )
+        component_match = re.search(r"\b(OpenSSH|sshd)\b", description, re.I)
+        cwe_id = cwe.get("id", "").strip()
+        is_siemens_simatic = (
+            vendor.casefold() == "siemens"
+            and any(re.search(r"\bSIMATIC\b", product, re.I) for product in affected)
+        )
         vulnerability_records.append({
             "cve_id": cve,
             "text": "\n".join(block).strip(),
+            "metadata": {
+                "vendor": vendor,
+                "vendors": vendors,
+                "product": document.get("title", ""),
+                "component": (
+                    "sshd (OpenSSH)"
+                    if component_match and "sshd" in description.casefold()
+                    else component_match.group(1) if component_match else ""
+                ),
+                "affected_versions": "; ".join(affected),
+                "remediation_scope": "product_specific",
+                "scope_label": "Siemens SIMATIC" if is_siemens_simatic else vendor,
+                "cwe_id": cwe_id,
+                "cwe_attribution": "CISA CSAF advisory",
+            },
         })
 
     return {
@@ -400,6 +478,7 @@ def collect_advisories(session):
                 write_record(
                     advisory_id, f"CISA Advisory - {title}", link,
                     "cisa_advisory", published, summary_text,
+                    section="Advisory summary",
                 )
                 for vulnerability in csaf_content["vulnerabilities"]:
                     cve_id = vulnerability["cve_id"]
@@ -407,6 +486,8 @@ def collect_advisories(session):
                         f"{advisory_id}_{cve_id}",
                         f"CISA Advisory - {title} - {cve_id}",
                         link, "cisa_advisory", published, vulnerability["text"],
+                        section=cve_id,
+                        metadata=vulnerability.get("metadata"),
                     )
                 saved += 1
                 continue

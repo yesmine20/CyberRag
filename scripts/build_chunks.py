@@ -5,9 +5,9 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from transformers import AutoTokenizer
-
 from src.config import settings
+
+from transformers import AutoTokenizer
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIT_PATH = ROOT / "data" / "knowledge_base" / "units.jsonl"
